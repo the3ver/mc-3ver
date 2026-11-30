@@ -4,11 +4,104 @@ All notable changes to the **WorldExplorerMod (mc-3ver)** project will be docume
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.12.1] - 2026-11-09
+## [0.13.10] - 2026-11-30
 
 ### 🔄 Changed
-* **Fabric API:** Updated to 0.166.2 for Minecraft 26.3.
-* **Fabric Loom:** Updated to 1.19.4.
+* **Fabric API / Loom:** Fabric API updated to 0.166.2 and Fabric Loom to 1.19.6 for Minecraft 26.3.
+
+## [0.13.9] - 2026-11-28
+
+### 🎨 Changed
+* **Villager women:** The bust sits one pixel higher; lower it looked like a sign hanging from the neck.
+
+## [0.13.8] - 2026-11-28
+
+### ✨ Added
+* **Villager women:** Hands on the hips, a hinted bust and a shorter nose. When a woman holds an item she crosses her arms as before.
+
+## [0.13.7] - 2026-11-28
+
+### ✨ Added
+* **Villager women:** A narrower waist with the skirt flaring out as hips. Base skin, biome and profession clothes still fit the figure.
+
+## [0.13.6] - 2026-11-27
+
+### ✨ Added
+* **Villager women:** Two more looks: blonde pigtails with a teal dress, and a dark bun with a flower and a blue dress. The UUID picks the look.
+
+## [0.13.5] - 2026-11-27
+
+### 🐛 Fixed
+* **Villager women:** Long hair and braid turn with the head again instead of sticking out behind it like a board.
+
+## [0.13.4] - 2026-11-26
+
+### 🎨 Changed
+* **Transport flame:** The flame now stands on a round cobblestone plate and shows in 3D in the inventory.
+
+## [0.13.3] - 2026-11-26
+
+### 🎨 Changed
+* The baker's trading screen uses female level names; in English only Journeyman becomes Journeywoman.
+
+## [0.13.2] - 2026-11-26
+
+### 🎨 Changed
+* The baker wears round brass glasses. The lenses are open, so her pale green eyes still show.
+
+## [0.13.1] - 2026-11-26
+
+### 🐛 Fixed
+* The baker's chef hat covered her eyebrows and eyes. It now sits two pixels higher, so her pale green eyes show.
+
+## [0.13.0] - 2026-11-25
+
+### ✨ Added
+* **Village women:** Half of all villagers are women, with their own face, pale green eyes, long hair, a braid and a skirt (details in 0.12.1 to 0.12.4).
+* **Baker:** New profession for village women only, job site **Baking Oven** (5 bricks, furnace, 3 cobblestone). Trades baked goods, pears, golden pears and the new **Pear Cake** (8 hunger).
+* **Bakery:** Villages of all five types can have a bakery with a baking oven, brick chimney and a chest of baked goods (details in 0.12.5).
+
+### 📚 Documentation
+* README and website describe village women, the baker, the bakery, the baking oven and pear cake, with recipes.
+
+## [0.12.5] - 2026-11-25
+
+### ✨ Added
+* **Bakery:** Villages of all five types (plains, desert, savanna, snowy, taiga) can now have a bakery, as often as a butcher shop. Inside: baking oven with a brick chimney, counter, barrels, hay bales and a chest with bread, wheat, cookies, pears and sometimes pear cake. An unemployed village woman from the village becomes its baker.
+* To try it: `/place template mc3ver:village/plains/houses/plains_bakery` (or `desert`, `savanna`, `snowy`, `taiga` instead of `plains`).
+
+### 🔧 Internal
+* `BakeryLayoutLogic` describes the floor plan, datagen (`BakeryStructureProvider`) writes the NBT structures.
+* New client game test `BakeryClientGameTest` checks the five house pools and places every bakery.
+
+## [0.12.4] - 2026-11-25
+
+### 🎨 Changed
+* Village women now have pale green eyes instead of bright green.
+
+## [0.12.3] - 2026-11-25
+
+### 🎨 Changed
+* Village women, and so bakers, have bright green eyes.
+
+## [0.12.2] - 2026-11-25
+
+### ✨ Added
+* **Baker:** A new profession for village women. Her job site is the **Baking Oven** (recipe: 5 bricks on top and the sides, a furnace in the middle, 3 cobblestone at the bottom). Male villagers ignore the oven.
+  * Trades: wheat, sugar, eggs, cocoa beans and honey bottles for emeralds; bread, pears, cookies, pumpkin pie, cake, pear cake and golden pears for emeralds.
+* **Pear Cake:** Restores 8 hunger. Recipe: 3 pears on top, sugar, egg, sugar in the middle, 3 wheat at the bottom. Master bakers sell it too.
+
+### 🔧 Internal
+* New client game test `BakerClientGameTest`: a man next to the oven stays unemployed, a woman becomes a baker and offers baker trades.
+
+## [0.12.1] - 2026-11-25
+
+### ✨ Added
+* **Village women:** Half of all villagers are now female, with their own face, long hair, a braid with a hair ribbon and a skirt. This includes babies and villagers in existing worlds. The UUID decides who is female; zombification and curing keep it.
+
+### 🔧 Internal
+* Resource tests share the `TestResources` helper.
+* New client game test `VillagerWomanClientGameTest` checks the flag, its sync to the client and curing.
 
 ## [0.12.0] - 2026-11-07
 

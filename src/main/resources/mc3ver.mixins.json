@@ -3,7 +3,10 @@
 	"package": "net.frank.mc3ver.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"PacifistPlayerMixin"
+		"AcquirePoiMixin",
+		"StructureTemplatePoolAccessor",
+		"PacifistPlayerMixin",
+		"YieldJobSiteMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

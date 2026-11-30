@@ -4,11 +4,104 @@ Alle wichtigen Änderungen am Projekt **WorldExplorerMod (mc-3ver)** werden in d
 
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/) und das Projekt hält sich an [Semantic Versioning](https://semver.org/lang/de/).
 
-## [0.12.1] - 2026-11-09
+## [0.13.10] - 2026-11-30
 
 ### 🔄 Geändert
-* **Fabric API:** Auf 0.166.2 für Minecraft 26.3 aktualisiert.
-* **Fabric Loom:** Auf 1.19.4 aktualisiert.
+* **Fabric API / Loom:** Fabric API auf 0.166.2 und Fabric Loom auf 1.19.6 für Minecraft 26.3 aktualisiert.
+
+## [0.13.9] - 2026-11-28
+
+### 🎨 Geändert
+* **Bewohnerinnen:** Die Brust sitzt einen Pixel höher; tiefer wirkte sie wie ein Schild um den Hals.
+
+## [0.13.8] - 2026-11-28
+
+### ✨ Neu hinzugefügt
+* **Bewohnerinnen:** Hände in die Hüften gestemmt, eine angedeutete Brust und eine kürzere Nase. Hält eine Bewohnerin Ware, verschränkt sie die Arme wie bisher.
+
+## [0.13.7] - 2026-11-28
+
+### ✨ Neu hinzugefügt
+* **Bewohnerinnen:** Schmalere Taille und ein Rock, der als Hüfte ansetzt. Grundskin, Biom- und Berufskleidung liegen weiter auf der Figur.
+
+## [0.13.6] - 2026-11-27
+
+### ✨ Neu hinzugefügt
+* **Bewohnerinnen:** Zwei weitere Aussehen: blonde Zöpfe mit türkisem Kleid und dunkler Haarknoten mit Blume und blauem Kleid. Die UUID wählt das Aussehen.
+
+## [0.13.5] - 2026-11-27
+
+### 🐛 Behoben
+* **Bewohnerinnen:** Langes Haar und Zopf drehen sich wieder mit dem Kopf, statt wie ein Brett hinter dem Kopf stehen zu bleiben.
+
+## [0.13.4] - 2026-11-26
+
+### 🎨 Geändert
+* **Transportflamme:** Die Flamme steht jetzt auf einer runden Platte aus Bruchstein, im Inventar erscheint sie dreidimensional.
+
+## [0.13.3] - 2026-11-26
+
+### 🎨 Geändert
+* Im Handelsmenü trägt die Bäckerin weibliche Stufennamen: Neuling, Lehrling, Gesellin, Expertin, Meisterin.
+
+## [0.13.2] - 2026-11-26
+
+### 🎨 Geändert
+* Die Bäckerin trägt eine runde Messingbrille. Die Gläser sind offen, ihre blassgrünen Augen bleiben zu sehen.
+
+## [0.13.1] - 2026-11-26
+
+### 🐛 Behoben
+* Die Kochmütze der Bäckerin hing über Augenbrauen und Augen. Sie sitzt jetzt zwei Pixel höher, die blassgrünen Augen sind zu sehen.
+
+## [0.13.0] - 2026-11-25
+
+### ✨ Neu hinzugefügt
+* **Bewohnerinnen:** Die Hälfte aller Dorfbewohner ist weiblich, mit eigenem Gesicht, blassgrünen Augen, langem Haar, Zopf und Rock (Details in 0.12.1 bis 0.12.4).
+* **Bäckerin:** Neuer Beruf nur für Bewohnerinnen, Arbeitsplatz **Backofen** (5 Ziegelsteine, Ofen, 3 Bruchstein). Handelt Backwaren, Birnen, Goldene Birnen und den neuen **Birnenkuchen** (8 Hunger).
+* **Bäckerei:** Dörfer aller fünf Typen können eine Bäckerei mit Backofen, Ziegelschornstein und einer Truhe voller Backwaren haben (Details in 0.12.5).
+
+### 📚 Dokumentation
+* README und Website beschreiben Bewohnerinnen, Bäckerin, Bäckerei, Backofen und Birnenkuchen, mit Rezepten.
+
+## [0.12.5] - 2026-11-25
+
+### ✨ Neu hinzugefügt
+* **Bäckerei:** In Dörfern aller fünf Typen (Ebene, Wüste, Savanne, Schnee, Taiga) kann jetzt eine Bäckerei stehen, so häufig wie eine Metzgerei. Drinnen: Backofen mit Ziegelschornstein, Theke, Fässer, Heuballen und eine Truhe mit Brot, Weizen, Keksen, Birnen und manchmal Birnenkuchen. Eine Bewohnerin ohne Beruf aus dem Dorf wird dort Bäckerin.
+* Zum Ausprobieren: `/place template mc3ver:village/plains/houses/plains_bakery` (statt `plains` auch `desert`, `savanna`, `snowy`, `taiga`).
+
+### 🔧 Intern
+* Den Grundriss beschreibt `BakeryLayoutLogic`, die NBT-Strukturen erzeugt Datagen (`BakeryStructureProvider`).
+* Neuer Client-Gametest `BakeryClientGameTest` prüft die fünf Häuser-Pools und stellt alle Bäckereien auf.
+
+## [0.12.4] - 2026-11-25
+
+### 🎨 Geändert
+* Die Augen der Bewohnerinnen sind jetzt blassgrün statt leuchtend grün.
+
+## [0.12.3] - 2026-11-25
+
+### 🎨 Geändert
+* Bewohnerinnen und damit Bäckerinnen haben leuchtend grüne Augen.
+
+## [0.12.2] - 2026-11-25
+
+### ✨ Neu hinzugefügt
+* **Bäckerin:** Neuer Beruf für Bewohnerinnen. Arbeitsplatz ist der **Backofen** (Rezept: 5 Ziegelsteine oben und an den Seiten, Ofen in der Mitte, 3 Bruchstein unten). Männliche Dorfbewohner lassen den Ofen links liegen.
+  * Handel: Weizen, Zucker, Eier, Kakaobohnen und Honigflaschen gegen Smaragde; Brot, Birnen, Kekse, Kürbiskuchen, Kuchen, Birnenkuchen und Goldene Birnen gegen Smaragde.
+* **Birnenkuchen:** Füllt 8 Hunger. Rezept: 3 Birnen oben, Zucker, Ei, Zucker in der Mitte, 3 Weizen unten. Meister-Bäckerinnen verkaufen ihn auch.
+
+### 🔧 Intern
+* Neuer Client-Gametest `BakerClientGameTest`: Ein Bewohner neben dem Backofen bleibt arbeitslos, eine Bewohnerin wird Bäckerin und bietet Bäcker-Trades an.
+
+## [0.12.1] - 2026-11-25
+
+### ✨ Neu hinzugefügt
+* **Bewohnerinnen:** Die Hälfte aller Dorfbewohner ist jetzt weiblich, mit eigenem Gesicht, langem Haar, Zopf mit Haarband und Rock. Das gilt auch für Babys und für Dorfbewohner in bestehenden Welten. Wer Bewohnerin ist, legt die UUID fest; Zombifizierung und Heilung ändern daran nichts.
+
+### 🔧 Intern
+* Ressourcentests teilen sich die Testhilfe `TestResources`.
+* Neuer Client-Gametest `VillagerWomanClientGameTest` prüft Flag, Synchronisation zum Client und Heilung.
 
 ## [0.12.0] - 2026-11-07
 

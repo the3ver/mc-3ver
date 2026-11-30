@@ -115,5 +115,13 @@
   "direction.mc3ver.north_west": "NW",
   "dimension.mc3ver.overworld": "Overworld",
   "dimension.mc3ver.the_nether": "Nether",
-  "dimension.mc3ver.the_end": "End"
+  "dimension.mc3ver.the_end": "End",
+  "block.mc3ver.baking_oven": "Baking Oven",
+  "item.mc3ver.pear_cake": "Pear Cake",
+  "entity.mc3ver.villager.baker": "Baker",
+  "mc3ver.merchant.level.female.1": "Novice",
+  "mc3ver.merchant.level.female.2": "Apprentice",
+  "mc3ver.merchant.level.female.3": "Journeywoman",
+  "mc3ver.merchant.level.female.4": "Expert",
+  "mc3ver.merchant.level.female.5": "Master"
 }
