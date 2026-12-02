@@ -4,10 +4,15 @@ Alle wichtigen Änderungen am Projekt **WorldExplorerMod (mc-3ver)** werden in d
 
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/) und das Projekt hält sich an [Semantic Versioning](https://semver.org/lang/de/).
 
-## [0.13.10] - 2026-12-02
+## [0.13.11] - 2026-12-02
 
 ### ✨ Neu hinzugefügt
 * **Schallschwert:** Lässt sich am Zaubertisch verzaubern wie andere Schwerter (Schärfe, Schwungkraft, Verbrennung, Haltbarkeit usw.).
+
+## [0.13.10] - 2026-11-30
+
+### 🔄 Geändert
+* **Fabric API / Loom:** Fabric API auf 0.166.2 und Fabric Loom auf 1.19.6 für Minecraft 26.3 aktualisiert.
 
 ## [0.13.9] - 2026-11-28
 
