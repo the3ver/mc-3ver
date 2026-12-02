@@ -3,10 +3,12 @@ package net.frank.mc3ver.sonic;
 import static net.frank.mc3ver.TestResources.image;
 import static net.frank.mc3ver.TestResources.json;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Map;
@@ -30,6 +32,14 @@ class SonicSwordResourcesTest {
                 Map.of("minecraft:diamond_sword", 1, "minecraft:amethyst_shard", 2, "minecraft:obsidian", 6), counts);
         assertEquals(
                 "mc3ver:sonic_sword", recipe.getAsJsonObject("result").get("id").getAsString());
+    }
+
+    // #minecraft:swords speist die Zaubertisch-Tags (melee_weapon, sweeping, durability)
+    @Test
+    void swordTagIncludesTheSonicSwordForTheEnchantingTable() throws Exception {
+        JsonObject tag = json("data/minecraft/tags/item/swords.json");
+        assertFalse(tag.get("replace").getAsBoolean());
+        assertTrue(tag.getAsJsonArray("values").contains(new JsonPrimitive("mc3ver:sonic_sword")));
     }
 
     @Test

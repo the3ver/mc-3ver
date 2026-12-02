@@ -88,6 +88,18 @@ public class SonicSwordClientGameTest implements FabricClientGameTest {
                     wave.startsWith("Langsamkeit " + SonicSwordLogic.PARALYSIS_AMPLIFIER)
                             && !wave.endsWith("10.0/10.0"),
                     "Schallwelle hat nicht gelähmt oder nicht verletzt: " + wave);
+
+            // 5. Schwert-Verzauberungen greifen: /enchant prüft dieselben Item-Tags wie der Zaubertisch
+            game.getServer().runCommand("enchant @p minecraft:sharpness 5");
+            game.getServer().runCommand("enchant @p minecraft:sweeping_edge 3");
+            int enchantments = game.getServer()
+                    .computeOnServer(server -> server.getPlayerList()
+                            .getPlayers()
+                            .getFirst()
+                            .getMainHandItem()
+                            .getEnchantments()
+                            .size());
+            check(enchantments == 2, "Schallschwert nimmt Schwert-Verzauberungen nicht an: " + enchantments);
         }
     }
 
