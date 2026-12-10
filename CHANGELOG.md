@@ -7,7 +7,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/) 
 ## [0.13.12] - 2026-12-03
 
 ### 🔧 Geändert
-* **Abhängigkeiten:** Fabric API 0.168.0+26.3, Fabric Loom 1.19.7.
+* **Abhängigkeiten:** Fabric API 0.169.0+26.3, Fabric Loom 1.19.7.
 
 ## [0.13.11] - 2026-12-02
 
