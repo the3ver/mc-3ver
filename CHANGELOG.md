@@ -4,6 +4,11 @@ Alle wichtigen Änderungen am Projekt **WorldExplorerMod (mc-3ver)** werden in d
 
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/) und das Projekt hält sich an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.13.13] - 2026-12-21
+
+### 🔧 Geändert
+* **Abhängigkeiten:** Fabric API 0.170.0+26.3.
+
 ## [0.13.12] - 2026-12-03
 
 ### 🔧 Geändert
