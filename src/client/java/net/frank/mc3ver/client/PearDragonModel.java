@@ -3,6 +3,7 @@ package net.frank.mc3ver.client;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -15,6 +16,7 @@ final class PearDragonModel extends EntityModel<PearDragonRenderState> {
     private static final float FLAP_SPEED = 0.7f;
 
     private final ModelPart head;
+    private final ModelPart saddle;
     private final ModelPart leftWing;
     private final ModelPart rightWing;
     private final ModelPart tail;
@@ -28,6 +30,7 @@ final class PearDragonModel extends EntityModel<PearDragonRenderState> {
         super(root);
         this.head = root.getChild("head");
         ModelPart body = root.getChild("body");
+        this.saddle = body.getChild("saddle");
         this.leftWing = body.getChild("left_wing");
         this.rightWing = body.getChild("right_wing");
         this.tail = body.getChild("tail");
@@ -54,6 +57,15 @@ final class PearDragonModel extends EntityModel<PearDragonRenderState> {
                 "neck",
                 CubeListBuilder.create().texOffs(46, 0).addBox(-1.5f, -5.0f, -1.5f, 3.0f, 5.0f, 3.0f),
                 PartPose.offsetAndRotation(0.0f, -0.5f, -4.5f, 0.4f, 0.0f, 0.0f));
+        // Sitz und Bauchgurt
+        body.addOrReplaceChild(
+                "saddle",
+                CubeListBuilder.create()
+                        .texOffs(0, 40)
+                        .addBox(-3.0f, -4.5f, 0.0f, 6.0f, 1.0f, 5.0f)
+                        .texOffs(24, 40)
+                        .addBox(-3.5f, -3.5f, 1.5f, 7.0f, 7.0f, 2.0f, new CubeDeformation(0.25f)),
+                PartPose.ZERO);
         body.addOrReplaceChild(
                 "left_wing",
                 CubeListBuilder.create().texOffs(0, 30).addBox(0.0f, 0.0f, -4.0f, 11.0f, 0.0f, 8.0f),
@@ -99,6 +111,7 @@ final class PearDragonModel extends EntityModel<PearDragonRenderState> {
     public void setupAnim(PearDragonRenderState state) {
         super.setupAnim(state);
         float spread = state.wingSpread;
+        saddle.visible = state.saddled;
         head.yRot = state.yRot * Mth.DEG_TO_RAD;
         head.xRot = state.xRot * Mth.DEG_TO_RAD;
 

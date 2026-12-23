@@ -15,7 +15,8 @@
 			"net.frank.mc3ver.gametest.BakerClientGameTest",
 			"net.frank.mc3ver.gametest.BakeryClientGameTest",
 			"net.frank.mc3ver.gametest.PearDragonClientGameTest",
-			"net.frank.mc3ver.gametest.PearDragonGroveClientGameTest"
+			"net.frank.mc3ver.gametest.PearDragonGroveClientGameTest",
+			"net.frank.mc3ver.gametest.PearDragonRideClientGameTest"
 		]
 	}
 }

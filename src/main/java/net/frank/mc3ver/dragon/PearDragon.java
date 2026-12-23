@@ -3,6 +3,9 @@ package net.frank.mc3ver.dragon;
 import net.frank.mc3ver.tree.PearTreeItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
@@ -10,13 +13,18 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -32,15 +40,21 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Birnbaumdrache: kleiner, friedlicher Drache, der in der Krone eines alten Birnbaums von Sitzplatz zu Sitzplatz
- * fliegt. Birnen locken ihn herunter und besänftigen ihn; wer ihn schlägt, wird gebissen.
+ * fliegt. Birnen locken ihn herunter und besänftigen ihn; wer ihn schlägt, wird gebissen. Mit genug Birnen wächst er
+ * zum Reittier heran, das ein Spieler mit Sattel fliegt.
  */
 public class PearDragon extends PathfinderMob {
 
+    private static final EntityDataAccessor<Integer> PEARS_EATEN =
+            SynchedEntityData.defineId(PearDragon.class, EntityDataSerializers.INT);
+    private static final String PEARS_EATEN_TAG = "PearsEaten";
     private static final float WING_STEP = 0.2f;
 
     // Nur Anzeige: 0 = Flügel angelegt, 1 = ausgebreitet
@@ -79,6 +93,40 @@ public class PearDragon extends PathfinderMob {
     }
 
     @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(PEARS_EATEN, 0);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt(PEARS_EATEN_TAG, pearsEaten());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        setPearsEaten(input.getIntOr(PEARS_EATEN_TAG, 0));
+    }
+
+    private int pearsEaten() {
+        return entityData.get(PEARS_EATEN);
+    }
+
+    private void setPearsEaten(int pears) {
+        entityData.set(PEARS_EATEN, pears);
+        AttributeInstance scale = getAttribute(Attributes.SCALE);
+        if (scale != null) {
+            scale.setBaseValue(PearDragonLogic.scale(pears));
+        }
+    }
+
+    public boolean isGrown() {
+        return PearDragonLogic.isGrown(pearsEaten());
+    }
+
+    @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, true));
@@ -104,7 +152,7 @@ public class PearDragon extends PathfinderMob {
         wingSpread = Mth.clamp(wingSpread + (onGround() ? -WING_STEP : WING_STEP), 0.0f, 1.0f);
         // Gleitet herab statt zu fallen
         Vec3 movement = getDeltaMovement();
-        if (!onGround() && movement.y < 0.0) {
+        if (!onGround() && movement.y < 0.0 && !isVehicle()) {
             setDeltaMovement(movement.multiply(1.0, 0.6, 1.0));
         }
     }
@@ -116,17 +164,98 @@ public class PearDragon extends PathfinderMob {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!stack.is(PearTreeItems.PEAR)) {
-            return super.mobInteract(player, hand);
+        if (!stack.is(PearTreeItems.PEAR) || !wantsPear()) {
+            return saddleOrRide(player, hand, stack);
         }
         if (level() instanceof ServerLevel level) {
             usePlayerItem(player, hand, stack);
             heal(PearDragonLogic.PEAR_HEALING);
+            if (!isGrown()) {
+                setPearsEaten(pearsEaten() + 1);
+            }
             calmDown();
             playSound(ModPearDragon.EAT_SOUND);
             level.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.0, getZ(), 5, 0.4, 0.3, 0.4, 0.0);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    private boolean wantsPear() {
+        return !isGrown() || getHealth() < getMaxHealth() || getTarget() != null;
+    }
+
+    private InteractionResult saddleOrRide(Player player, InteractionHand hand, ItemStack stack) {
+        if (isSaddled() && !isVehicle() && !player.isSecondaryUseActive()) {
+            if (!level().isClientSide()) {
+                player.startRiding(this);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (isEquippableInSlot(stack, EquipmentSlot.SADDLE)) {
+            return stack.interactLivingEntity(player, this, hand);
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    // Einen Sattel trägt nur der ausgewachsene Drache
+    @Override
+    public boolean canUseSlot(EquipmentSlot slot) {
+        return slot == EquipmentSlot.SADDLE ? isAlive() && isGrown() : super.canUseSlot(slot);
+    }
+
+    @Override
+    @Nullable
+    public LivingEntity getControllingPassenger() {
+        return isSaddled() && getFirstPassenger() instanceof Player player ? player : super.getControllingPassenger();
+    }
+
+    // Eigene Ziele (Angriff, Lockruf, Sitzplatz) ruhen, solange ein Spieler lenkt
+    @Override
+    protected void updateControlFlags() {
+        super.updateControlFlags();
+        if (getControllingPassenger() instanceof Player) {
+            goalSelector.setControlFlag(Goal.Flag.MOVE, false);
+            goalSelector.setControlFlag(Goal.Flag.LOOK, false);
+        }
+    }
+
+    @Override
+    protected void addPassenger(Entity passenger) {
+        super.addPassenger(passenger);
+        getNavigation().stop();
+    }
+
+    // Wo der Reiter absteigt, ist das neue Zuhause; im alten Baum wäre er sonst weg, sobald man sich umdreht
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        setHomeTo(blockPosition(), PearDragonLogic.PARKING_RADIUS);
+    }
+
+    @Override
+    protected void tickRidden(Player rider, Vec3 input) {
+        super.tickRidden(rider, input);
+        setRot(rider.getYRot(), rider.getXRot() * 0.5f);
+        yRotO = yBodyRot = yHeadRot = getYRot();
+    }
+
+    /** Vorwärts fliegt in Blickrichtung, auch steil nach oben und unten; Springen steigt. */
+    @Override
+    protected Vec3 getRiddenInput(Player rider, Vec3 selfInput) {
+        float pitch = rider.getXRot() * Mth.DEG_TO_RAD;
+        float forward = rider.zza < 0.0f ? rider.zza * 0.5f : rider.zza;
+        double up = -Mth.sin(pitch) * forward + (rider.isJumping() ? 0.5 : 0.0);
+        return new Vec3(rider.xxa * 0.5, up, Mth.cos(pitch) * forward);
+    }
+
+    @Override
+    public void travel(Vec3 input) {
+        if (getControllingPassenger() instanceof Player) {
+            float acceleration = PearDragonLogic.RIDE_ACCELERATION;
+            travelFlying(input, acceleration, acceleration, acceleration);
+        } else {
+            super.travel(input);
+        }
     }
 
     // Ein laufendes HurtByTargetGoal merkt sich den Angreifer und würde setTarget(null) rückgängig machen
@@ -172,7 +301,10 @@ public class PearDragon extends PathfinderMob {
         return ModPearDragon.DEATH_SOUND;
     }
 
-    /** Fliegt zu einem freien Platz auf Laub oder Holz der Krone; ohne Zuhause (Spawn-Ei) frei umher. */
+    /**
+     * Fliegt zu einem freien Platz auf Laub oder Holz der Krone. Ohne Krone am Zuhause (Spawn-Ei, abgestellt)
+     * fliegt er frei umher, so weit das Zuhause es erlaubt.
+     */
     private static class PerchGoal extends WaterAvoidingRandomFlyingGoal {
 
         private static final int ATTEMPTS = 10;
@@ -187,7 +319,7 @@ public class PearDragon extends PathfinderMob {
         @Override
         @Nullable
         protected Vec3 getPosition() {
-            if (!mob.hasHome()) {
+            if (!mob.hasHome() || mob.isSaddled()) {
                 return super.getPosition();
             }
             for (int i = 0; i < ATTEMPTS; i++) {
@@ -204,7 +336,12 @@ public class PearDragon extends PathfinderMob {
                     return Vec3.atBottomCenterOf(perch);
                 }
             }
-            return null;
+            // Schon in der Krone: sitzen bleiben und später neu suchen
+            return isCrown(mob.getBlockStateOn()) ? null : super.getPosition();
+        }
+
+        private static boolean isCrown(BlockState state) {
+            return state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS);
         }
 
         @Nullable
@@ -213,12 +350,16 @@ public class PearDragon extends PathfinderMob {
                 BlockPos pos = column.above(dy);
                 BlockState below = mob.level().getBlockState(pos.below());
                 if (!below.isAir()) {
-                    boolean crown = below.is(BlockTags.LEAVES) || below.is(BlockTags.LOGS);
-                    boolean free = mob.level().isEmptyBlock(pos) && mob.level().isEmptyBlock(pos.above());
-                    return crown && free ? pos : null;
+                    return isCrown(below) && fits(pos) ? pos : null;
                 }
             }
             return null;
+        }
+
+        // Ausgewachsen braucht er mehr Platz als einen Block
+        private boolean fits(BlockPos pos) {
+            return mob.level()
+                    .noCollision(mob, mob.getDimensions(mob.getPose()).makeBoundingBox(Vec3.atBottomCenterOf(pos)));
         }
     }
 }

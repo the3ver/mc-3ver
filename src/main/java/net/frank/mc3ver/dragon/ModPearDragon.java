@@ -14,6 +14,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.phys.Vec3;
 
 public class ModPearDragon {
 
@@ -27,6 +28,8 @@ public class ModPearDragon {
                     .noLootTable()
                     .sized(0.8f, 0.8f)
                     .eyeHeight(0.7f)
+                    // Auf dem Sattel des Modells, etwas hinter der Mitte; wächst mit der Größe
+                    .passengerAttachments(new Vec3(0.0, 0.7, -0.15))
                     .clientTrackingRange(10)
                     .build(PEAR_DRAGON_KEY));
 

@@ -15,9 +15,27 @@ public final class PearDragonLogic {
     public static final int PERCH_BELOW = 8;
     public static final float PEAR_HEALING = 4.0f;
 
+    // So viele Birnen macht ein Spieler aus dem kleinen Drachen ein Reittier
+    public static final int PEARS_TO_GROW = 12;
+    public static final double GROWN_SCALE = 2.5;
+    // Nach dem Absteigen bleibt er in diesem Umkreis
+    public static final int PARKING_RADIUS = 12;
+    // Je Tick; mit dem Luftwiderstand von 9 % ergibt das im Dauerflug 0,5 Blöcke je Tick, also 10 je Sekunde
+    public static final float RIDE_ACCELERATION = 0.045f;
+
     private static final long SALT = 0xD8A6_0EA7L;
 
     private PearDragonLogic() {}
+
+    public static boolean isGrown(int pearsEaten) {
+        return pearsEaten >= PEARS_TO_GROW;
+    }
+
+    /** Größe gegenüber dem Drachen aus der Krone; wächst mit jeder Birne gleichmäßig bis GROWN_SCALE. */
+    public static double scale(int pearsEaten) {
+        int counted = Math.clamp(pearsEaten, 0, PEARS_TO_GROW);
+        return 1.0 + (GROWN_SCALE - 1.0) * counted / PEARS_TO_GROW;
+    }
 
     /** Fest je Baum, damit derselbe Weltseed immer dieselben Drachenbäume hat. */
     public static boolean livesIn(long layoutSeed) {

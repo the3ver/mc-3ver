@@ -23,6 +23,7 @@ final class PearDragonRenderer extends MobRenderer<PearDragon, PearDragonRenderS
     public void extractRenderState(PearDragon dragon, PearDragonRenderState state, float partialTicks) {
         super.extractRenderState(dragon, state, partialTicks);
         state.wingSpread = dragon.wingSpread(partialTicks);
+        state.saddled = dragon.isSaddled();
     }
 
     @Override

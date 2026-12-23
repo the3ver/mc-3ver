@@ -43,6 +43,15 @@ class PearDragonResourcesTest {
         }
     }
 
+    @Test
+    void dragonIsAllowedToWearASaddle() throws IOException {
+        try (InputStream in = PearDragonResourcesTest.class.getResourceAsStream(
+                "/data/minecraft/tags/entity_type/can_equip_saddle.json")) {
+            assertNotNull(in);
+            assertTrue(new String(in.readAllBytes(), StandardCharsets.UTF_8).contains("\"mc3ver:pear_dragon\""));
+        }
+    }
+
     private static void assertSize(String path, int size) throws IOException {
         try (InputStream in = open(path)) {
             BufferedImage image = ImageIO.read(in);

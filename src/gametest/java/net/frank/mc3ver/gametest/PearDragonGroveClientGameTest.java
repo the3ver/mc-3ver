@@ -56,30 +56,43 @@ public class PearDragonGroveClientGameTest implements FabricClientGameTest {
                             "setblock " + stand.getX() + " " + (stand.getY() - 1) + " " + stand.getZ() + " barrier");
             game.getServer().runCommand("gamemode creative @p");
 
-            Vec3 last = position(game, home);
-            double flown = 0;
-            for (int i = 0; i < WATCH_ROUNDS; i++) {
-                context.waitTicks(20);
-                Vec3 now = position(game, home);
-                flown += now.distanceTo(last);
-                last = now;
-                game.getServer().runOnServer(server -> checkPerch(server, home));
-                double height = now.y - home.pos().getY();
-                double away =
-                        Math.hypot(now.x - home.pos().getX(), now.z - home.pos().getZ());
-                check(height > 4 && away < 14, "Drache verlässt die Krone: Höhe " + height + ", Abstand " + away);
-            }
-            System.out.println("[dragon] Baum " + home + ", geflogen " + flown + ", zuletzt " + last);
-            check(flown > 20, "Drache sitzt nur herum: " + flown);
+            double small = watch(context, game, home);
+            check(small > 20, "Drache sitzt nur herum: " + small);
+
+            // Ausgewachsen passt er noch in seinen Baum
+            game.getServer()
+                    .runCommand("data merge entity @e[type=mc3ver:pear_dragon,limit=1] {PearsEaten:"
+                            + PearDragonLogic.PEARS_TO_GROW + "}");
+            double grown = watch(context, game, home);
+            System.out.println("[dragon] Baum " + home + ", geflogen klein " + small + ", ausgewachsen " + grown);
+            check(grown > 10, "Ausgewachsener Drache sitzt nur herum: " + grown);
 
             context.runOnClient(client -> {
                 if (!client.gui.hud.isHidden()) client.gui.hud.toggle();
             });
             game.getServer().runCommand("gamemode spectator @p");
             game.getServer().runCommand("tick freeze");
-            shoot(context, game, "^1.2 ^1.2 ^2.6", "pear_dragon_crown");
+            shoot(context, game, "^3 ^2 ^5", "pear_dragon_crown");
             shoot(context, game, "~8 ~8 ~8", "pear_dragon_tree");
         }
+    }
+
+    // Beobachtet den Drachen in seiner Krone und liefert die geflogene Strecke
+    private static double watch(ClientGameTestContext context, TestSingleplayerContext game, OldTree home) {
+        Vec3 last = position(game, home);
+        double flown = 0;
+        for (int i = 0; i < WATCH_ROUNDS; i++) {
+            context.waitTicks(20);
+            Vec3 now = position(game, home);
+            flown += now.distanceTo(last);
+            last = now;
+            game.getServer().runOnServer(server -> checkPerch(server, home));
+            double height = now.y - home.pos().getY();
+            double away =
+                    Math.hypot(now.x - home.pos().getX(), now.z - home.pos().getZ());
+            check(height > 4 && away < 14, "Drache verlässt die Krone: Höhe " + height + ", Abstand " + away);
+        }
+        return flown;
     }
 
     private static OldTree find(TestSingleplayerContext game, Predicate<OldTree> wanted) {
