@@ -146,6 +146,16 @@ public class OldPearTreeLogic {
         return Math.max(highest, lakeLevel);
     }
 
+    /** Erste Luftschicht über dem höchsten Block auf der Stammsäule (x = 0, z = 0). */
+    public static int crownTop(Layout layout) {
+        return layout.parts().keySet().stream()
+                        .filter(pos -> pos.x() == 0 && pos.z() == 0)
+                        .mapToInt(Pos::y)
+                        .max()
+                        .orElseThrow()
+                + 1;
+    }
+
     private static Set<Column> columnsOf(Layout layout, Set<Role> roles) {
         Set<Column> columns = new LinkedHashSet<>();
         layout.parts().forEach((pos, part) -> {

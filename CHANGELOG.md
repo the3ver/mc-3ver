@@ -4,6 +4,11 @@ Alle wichtigen Änderungen am Projekt **WorldExplorerMod (mc-3ver)** werden in d
 
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/) und das Projekt hält sich an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.13.14] - 2026-12-23
+
+### ✨ Neu hinzugefügt
+* **Birnbaumdrache:** Kleiner, friedlicher Drache mit Blattflügeln, der in der Krone alter Birnbäume lebt. Nur etwa jeder vierte alte Birnbaum hat einen. Birnen locken ihn herunter, Füttern heilt ihn; wer ihn schlägt, wird gebissen, bis eine Birne ihn besänftigt. Erscheint nur in neu erzeugten Chunks. Spawn-Ei im Kreativinventar.
+
 ## [0.13.13] - 2026-12-21
 
 ### 🔧 Geändert

@@ -3,6 +3,8 @@ package net.frank.mc3ver.grove;
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
+import net.frank.mc3ver.dragon.PearDragon;
+import net.frank.mc3ver.dragon.PearDragonLogic;
 import net.frank.mc3ver.grove.OldPearTreeLogic.Layout;
 import net.frank.mc3ver.grove.OldPearTreeLogic.Part;
 import net.frank.mc3ver.grove.OldPearTreeLogic.Pos;
@@ -123,6 +125,15 @@ public class PearGroveHeartPiece extends StructurePiece {
             }
         }
         supportTrunk(level, chunkBox);
+        settleDragon(level, chunkBox, layout);
+    }
+
+    // Jeder Chunk wird einmal erzeugt, der Wipfel liegt in genau einem: höchstens ein Drache je Baum
+    private void settleDragon(WorldGenLevel level, BoundingBox chunkBox, Layout layout) {
+        BlockPos crownTop = origin.above(OldPearTreeLogic.crownTop(layout));
+        if (chunkBox.isInside(crownTop) && PearDragonLogic.livesIn(layoutSeed)) {
+            PearDragon.settle(level, crownTop);
+        }
     }
 
     private static boolean inColumns(BoundingBox box, int x, int z) {

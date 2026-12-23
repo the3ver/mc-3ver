@@ -123,5 +123,11 @@
   "mc3ver.merchant.level.female.2": "Apprentice",
   "mc3ver.merchant.level.female.3": "Journeywoman",
   "mc3ver.merchant.level.female.4": "Expert",
-  "mc3ver.merchant.level.female.5": "Master"
+  "mc3ver.merchant.level.female.5": "Master",
+  "entity.mc3ver.pear_dragon": "Pear Tree Dragon",
+  "item.mc3ver.pear_dragon_spawn_egg": "Pear Tree Dragon Spawn Egg",
+  "subtitles.mc3ver.entity.pear_dragon.ambient": "Pear Tree Dragon growls",
+  "subtitles.mc3ver.entity.pear_dragon.hurt": "Pear Tree Dragon hurts",
+  "subtitles.mc3ver.entity.pear_dragon.death": "Pear Tree Dragon dies",
+  "subtitles.mc3ver.entity.pear_dragon.eat": "Pear Tree Dragon eats"
 }

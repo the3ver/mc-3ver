@@ -4,6 +4,11 @@ All notable changes to the **WorldExplorerMod (mc-3ver)** project will be docume
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.14] - 2026-12-23
+
+### ✨ Added
+* **Pear Tree Dragon:** Small, peaceful dragon with leaf wings that lives in the crown of old pear trees. Only about one in four old pear trees has one. Pears lure it down and feeding heals it; hit it and it bites back until a pear calms it. Only appears in newly generated chunks. Spawn egg in the creative inventory.
+
 ## [0.13.13] - 2026-12-21
 
 ### 🔧 Changed

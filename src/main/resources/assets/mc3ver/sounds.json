@@ -1,0 +1,42 @@
+{
+  "entity.pear_dragon.ambient": {
+    "subtitle": "subtitles.mc3ver.entity.pear_dragon.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.imitate.ender_dragon",
+        "type": "event",
+        "pitch": 1.0
+      }
+    ]
+  },
+  "entity.pear_dragon.hurt": {
+    "subtitle": "subtitles.mc3ver.entity.pear_dragon.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.hurt",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.pear_dragon.death": {
+    "subtitle": "subtitles.mc3ver.entity.pear_dragon.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.death",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.pear_dragon.eat": {
+    "subtitle": "subtitles.mc3ver.entity.pear_dragon.eat",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.eat",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  }
+}
