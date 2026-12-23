@@ -39,9 +39,10 @@ class PearDragonResourcesTest {
     }
 
     @Test
-    void dragonHasANameInBothLanguages() throws IOException {
+    void dragonHasANameAndOwnerMessageInBothLanguages() throws IOException {
         for (String lang : List.of("de_de", "en_us")) {
             assertTrue(json("lang/" + lang + ".json").has("entity.mc3ver.pear_dragon"), lang);
+            assertTrue(json("lang/" + lang + ".json").has("message.mc3ver.pear_dragon_owned"), lang);
         }
     }
 

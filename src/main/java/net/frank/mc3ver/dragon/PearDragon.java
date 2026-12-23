@@ -1,9 +1,12 @@
 package net.frank.mc3ver.dragon;
 
+import java.util.Optional;
 import net.frank.mc3ver.tree.PearTreeItems;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -16,10 +19,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -51,16 +56,19 @@ import org.jspecify.annotations.Nullable;
 /**
  * Birnbaumdrache: kleiner, friedlicher Drache, der in der Krone eines alten Birnbaums von Sitzplatz zu Sitzplatz
  * fliegt. Birnen locken ihn herunter und besänftigen ihn; wer ihn schlägt, wird gebissen. Mit genug Birnen wächst er
- * zum Reittier heran, das ein Spieler mit Sattel fliegt.
+ * zum Reittier heran. Er gehört dann dem Spieler, der ihm die letzte Birne gab; nur der sattelt, fliegt und färbt ihn.
  */
-public class PearDragon extends PathfinderMob {
+public class PearDragon extends PathfinderMob implements OwnableEntity {
 
     private static final EntityDataAccessor<Integer> PEARS_EATEN =
             SynchedEntityData.defineId(PearDragon.class, EntityDataSerializers.INT);
     // Farb-ID nach DyeColor, NO_DYE = ungefärbt
     private static final EntityDataAccessor<Integer> DYE =
             SynchedEntityData.defineId(PearDragon.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Optional<EntityReference<LivingEntity>>> OWNER =
+            SynchedEntityData.defineId(PearDragon.class, EntityDataSerializers.OPTIONAL_LIVING_ENTITY_REFERENCE);
     private static final int NO_DYE = -1;
+    private static final String OWNER_TAG = "Owner";
     private static final String DYE_TAG = "DyeColor";
     private static final String PEARS_EATEN_TAG = "PearsEaten";
     private static final float WING_STEP = 0.2f;
@@ -105,6 +113,7 @@ public class PearDragon extends PathfinderMob {
         super.defineSynchedData(builder);
         builder.define(PEARS_EATEN, 0);
         builder.define(DYE, NO_DYE);
+        builder.define(OWNER, Optional.empty());
     }
 
     @Override
@@ -112,6 +121,7 @@ public class PearDragon extends PathfinderMob {
         super.addAdditionalSaveData(output);
         output.putInt(PEARS_EATEN_TAG, pearsEaten());
         output.storeNullable(DYE_TAG, DyeColor.CODEC, getDye());
+        EntityReference.store(getOwnerReference(), output, OWNER_TAG);
     }
 
     @Override
@@ -119,6 +129,19 @@ public class PearDragon extends PathfinderMob {
         super.readAdditionalSaveData(input);
         setPearsEaten(input.getIntOr(PEARS_EATEN_TAG, 0));
         setDye(input.read(DYE_TAG, DyeColor.CODEC).orElse(null));
+        entityData.set(OWNER, Optional.ofNullable(EntityReference.read(input, OWNER_TAG)));
+    }
+
+    /** Leer, solange der Drache noch wächst. */
+    @Override
+    @Nullable
+    public EntityReference<LivingEntity> getOwnerReference() {
+        return entityData.get(OWNER).orElse(null);
+    }
+
+    private boolean belongsToSomeoneElse(Player player) {
+        EntityReference<LivingEntity> owner = getOwnerReference();
+        return owner != null && !owner.matches(player);
     }
 
     /** Farbe von Nackenkamm und Blatträndern, null = ungefärbt. */
@@ -187,6 +210,9 @@ public class PearDragon extends PathfinderMob {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!stack.is(PearTreeItems.PEAR) || !wantsPear()) {
+            if (belongsToSomeoneElse(player) && isReservedForOwner(player, stack)) {
+                return refuse(player);
+            }
             DyeColor dye = stack.get(DataComponents.DYE);
             // Nur der großgefütterte, also zahme Drache lässt sich färben
             return dye != null && isGrown() && dye != getDye()
@@ -199,11 +225,36 @@ public class PearDragon extends PathfinderMob {
             if (!isGrown()) {
                 setPearsEaten(pearsEaten() + 1);
             }
+            if (isGrown() && getOwnerReference() == null) {
+                entityData.set(OWNER, Optional.of(EntityReference.of(player)));
+            }
             calmDown();
             playSound(ModPearDragon.EAT_SOUND);
             level.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.0, getZ(), 5, 0.4, 0.3, 0.4, 0.0);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    // Satteln, Färben, Scheren und Aufsteigen; anderes in der Hand (Essen, Namensschild) bleibt benutzbar
+    private boolean isReservedForOwner(Player player, ItemStack stack) {
+        return stack.has(DataComponents.DYE)
+                || isEquippableInSlot(stack, EquipmentSlot.SADDLE)
+                || (isSaddled() && !isVehicle() && !player.isSecondaryUseActive());
+    }
+
+    // SUCCESS, weil Vanilla den Sattel nach PASS oder FAIL selbst auflegen würde (Player.interactOn)
+    private InteractionResult refuse(Player player) {
+        if (!level().isClientSide()) {
+            player.sendOverlayMessage(
+                    Component.translatable("message.mc3ver.pear_dragon_owned").withStyle(ChatFormatting.YELLOW));
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    // Die Schere wirkt in Entity.interact, noch vor mobInteract
+    @Override
+    protected boolean canShearEquipment(Player player) {
+        return super.canShearEquipment(player) && !belongsToSomeoneElse(player);
     }
 
     private InteractionResult dye(Player player, InteractionHand hand, ItemStack stack, DyeColor color) {
@@ -216,7 +267,7 @@ public class PearDragon extends PathfinderMob {
     }
 
     private boolean wantsPear() {
-        return !isGrown() || getHealth() < getMaxHealth() || getTarget() != null;
+        return !isGrown() || getOwnerReference() == null || getHealth() < getMaxHealth() || getTarget() != null;
     }
 
     private InteractionResult saddleOrRide(Player player, InteractionHand hand, ItemStack stack) {

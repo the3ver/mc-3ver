@@ -125,6 +125,7 @@
   "mc3ver.merchant.level.female.4": "Expert",
   "mc3ver.merchant.level.female.5": "Master",
   "entity.mc3ver.pear_dragon": "Pear Tree Dragon",
+  "message.mc3ver.pear_dragon_owned": "This Pear Tree Dragon belongs to someone else.",
   "item.mc3ver.pear_dragon_spawn_egg": "Pear Tree Dragon Spawn Egg",
   "subtitles.mc3ver.entity.pear_dragon.ambient": "Pear Tree Dragon growls",
   "subtitles.mc3ver.entity.pear_dragon.hurt": "Pear Tree Dragon hurts",

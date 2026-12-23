@@ -1,21 +1,28 @@
 package net.frank.mc3ver.gametest;
 
+import java.util.Arrays;
+import java.util.UUID;
+import java.util.stream.Collectors;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.frank.mc3ver.dragon.PearDragon;
 import net.frank.mc3ver.dragon.PearDragonLogic;
 import net.minecraft.client.CameraType;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityReference;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-// Echte Eingaben: großfüttern, satteln, färben, aufsteigen, fliegen, absteigen, Sattel abscheren.
-// Screenshots pear_dragon_grown, _grown_wings, _dyed und _ridden unter build/run/clientGameTest/screenshots
+// Echte Eingaben: großfüttern, Besitz, satteln, färben, aufsteigen, fliegen, absteigen, Sattel abscheren.
+// Screenshots pear_dragon_grown, _grown_wings, _dyed, _owned und _ridden unter build/run/clientGameTest/screenshots
 public class PearDragonRideClientGameTest implements FabricClientGameTest {
 
     private static final int Y = 150;
+    private static final UUID STRANGER = new UUID(1, 2);
     private static final String DRAGON = "@e[type=mc3ver:pear_dragon,limit=1]";
 
     @Override
@@ -56,8 +63,15 @@ public class PearDragonRideClientGameTest implements FabricClientGameTest {
                     .getBbWidth());
             check(Math.abs(shown - 0.8f * PearDragonLogic.GROWN_SCALE) < 0.01, "Breite im Client: " + shown);
 
-            // 3. Satteln
+            // Die letzte Birne macht den Spieler zum Besitzer. Ein fremder Besitzer steht hier für den zweiten Spieler
+            check(read(game, PearDragonRideClientGameTest::ownedByPlayer), "Großgefüttert, aber kein Besitzer");
+            setOwner(game, STRANGER);
             hold(context, game, "saddle");
+            use(context);
+            check(!read(game, PearDragonRideClientGameTest::saddled), "Fremder Drache ließ sich satteln");
+            setOwner(game, playerId(game));
+
+            // 3. Satteln
             use(context);
             check(read(game, PearDragonRideClientGameTest::saddled), "Sattel sitzt nicht");
             game.getServer().runCommand("data merge entity " + DRAGON + " {OnGround:1b}");
@@ -86,6 +100,28 @@ public class PearDragonRideClientGameTest implements FabricClientGameTest {
             context.takeScreenshot("pear_dragon_dyed");
             game.getServer().runCommand("gamemode survival @p");
             game.getServer().runCommand("tp @p 0.5 " + Y + " 0.5 -90 5");
+
+            // Fremder Drache: nicht färben, nicht scheren, nicht aufsteigen; eine Birne heilt ihn, ändert den Besitz
+            // nicht
+            setOwner(game, STRANGER);
+            hold(context, game, "red_dye");
+            use(context);
+            hold(context, game, "shears");
+            use(context);
+            hold(context, game, "air");
+            use(context);
+            context.takeScreenshot("pear_dragon_owned");
+            String foreign = read(
+                    game,
+                    server -> dragon(server).getDye() + ", Sattel " + saddled(server) + ", Reiter "
+                            + dragon(server).isVehicle());
+            check(foreign.equals("blue, Sattel true, Reiter false"), "Fremder Drache: " + foreign);
+            game.getServer().runCommand("data merge entity " + DRAGON + " {Health:5f}");
+            hold(context, game, "mc3ver:pear");
+            use(context);
+            check(read(game, server -> dragon(server).getHealth() > 8), "Birne heilt den fremden Drachen nicht");
+            check(!read(game, PearDragonRideClientGameTest::ownedByPlayer), "Birne stiehlt den Drachen");
+            setOwner(game, playerId(game));
 
             // 4. Aufsteigen und losfliegen: erst schräg nach oben, dann geradeaus
             hold(context, game, "air");
@@ -164,6 +200,22 @@ public class PearDragonRideClientGameTest implements FabricClientGameTest {
 
     private static <T> T read(TestSingleplayerContext game, Reader<T> reader) {
         return game.getServer().computeOnServer(reader::read);
+    }
+
+    private static void setOwner(TestSingleplayerContext game, UUID owner) {
+        String ints = Arrays.stream(UUIDUtil.uuidToIntArray(owner))
+                .mapToObj(Integer::toString)
+                .collect(Collectors.joining(","));
+        game.getServer().runCommand("data merge entity " + DRAGON + " {Owner:[I;" + ints + "]}");
+    }
+
+    private static UUID playerId(TestSingleplayerContext game) {
+        return read(game, server -> player(server).getUUID());
+    }
+
+    private static boolean ownedByPlayer(MinecraftServer server) {
+        EntityReference<LivingEntity> owner = dragon(server).getOwnerReference();
+        return owner != null && owner.matches(player(server));
     }
 
     private static boolean saddled(MinecraftServer server) {
