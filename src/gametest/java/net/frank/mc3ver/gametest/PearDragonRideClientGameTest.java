@@ -11,8 +11,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-// Echte Eingaben: großfüttern, satteln, aufsteigen, fliegen, absteigen, Sattel abscheren.
-// Screenshots pear_dragon_grown und pear_dragon_ridden unter build/run/clientGameTest/screenshots
+// Echte Eingaben: großfüttern, satteln, färben, aufsteigen, fliegen, absteigen, Sattel abscheren.
+// Screenshots pear_dragon_grown, _grown_wings, _dyed und _ridden unter build/run/clientGameTest/screenshots
 public class PearDragonRideClientGameTest implements FabricClientGameTest {
 
     private static final int Y = 150;
@@ -36,6 +36,10 @@ public class PearDragonRideClientGameTest implements FabricClientGameTest {
             hold(context, game, "saddle");
             use(context);
             check(!read(game, PearDragonRideClientGameTest::saddled), "Kleiner Drache ließ sich satteln");
+
+            hold(context, game, "blue_dye");
+            use(context);
+            check(read(game, server -> dragon(server).getDye() == null), "Kleiner Drache ließ sich färben");
 
             // 2. Jede Birne lässt ihn wachsen
             hold(context, game, "mc3ver:pear 16");
@@ -64,6 +68,23 @@ public class PearDragonRideClientGameTest implements FabricClientGameTest {
             game.getServer().runCommand("tp @p -3.5 " + Y + " 0.5 -90 -5");
             context.waitTicks(10);
             context.takeScreenshot("pear_dragon_grown_wings");
+
+            // Färben kostet einen Farbstoff; data merge speichert und lädt den Drachen dabei einmal komplett
+            game.getServer().runCommand("tp @p 0.5 " + Y + " 0.5 -90 5");
+            hold(context, game, "blue_dye 2");
+            use(context);
+            game.getServer().runCommand("data merge entity " + DRAGON + " {OnGround:0b}");
+            String dyed = read(
+                    game,
+                    server -> dragon(server).getDye() + ", "
+                            + player(server).getMainHandItem().getCount() + " übrig, Sattel " + saddled(server));
+            check(dyed.equals("blue, 1 übrig, Sattel true"), "Färben: " + dyed);
+            hold(context, game, "air");
+            game.getServer().runCommand("gamemode spectator @p");
+            game.getServer().runCommand("tp @p -0.5 " + (Y + 3.5) + " 3.5 facing entity " + DRAGON);
+            context.waitTicks(10);
+            context.takeScreenshot("pear_dragon_dyed");
+            game.getServer().runCommand("gamemode survival @p");
             game.getServer().runCommand("tp @p 0.5 " + Y + " 0.5 -90 5");
 
             // 4. Aufsteigen und losfliegen: erst schräg nach oben, dann geradeaus

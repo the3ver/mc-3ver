@@ -21,6 +21,7 @@ class PearDragonResourcesTest {
     void texturesHaveTheSizeTheModelExpects() throws IOException {
         assertSize("textures/entity/pear_dragon.png", 64, 64);
         assertSize("textures/entity/pear_dragon_grown.png", 128, 64);
+        assertSize("textures/entity/pear_dragon_grown_dye.png", 128, 64);
         assertSize("textures/item/pear_dragon_spawn_egg.png", 16, 16);
     }
 
@@ -53,12 +54,35 @@ class PearDragonResourcesTest {
         }
     }
 
-    private static void assertSize(String path, int width, int height) throws IOException {
-        try (InputStream in = open(path)) {
-            BufferedImage image = ImageIO.read(in);
-            assertEquals(width, image.getWidth(), path);
-            assertEquals(height, image.getHeight(), path);
+    // Gefärbt werden nur Details: das Overlay liegt auf vorhandenen Pixeln und lässt den Großteil frei
+    @Test
+    void dyeOnlyCoversDetails() throws IOException {
+        BufferedImage grown = read("textures/entity/pear_dragon_grown.png");
+        BufferedImage dye = read("textures/entity/pear_dragon_grown_dye.png");
+        int body = 0;
+        int dyed = 0;
+        for (int x = 0; x < grown.getWidth(); x++) {
+            for (int y = 0; y < grown.getHeight(); y++) {
+                boolean onBody = grown.getRGB(x, y) >>> 24 != 0;
+                boolean onDye = dye.getRGB(x, y) >>> 24 != 0;
+                assertTrue(onBody || !onDye, "Farbe neben dem Drachen: " + x + "," + y);
+                body += onBody ? 1 : 0;
+                dyed += onDye ? 1 : 0;
+            }
         }
+        assertTrue(dyed > 0 && dyed < body / 4, dyed + " von " + body + " Pixeln gefärbt");
+    }
+
+    private static BufferedImage read(String path) throws IOException {
+        try (InputStream in = open(path)) {
+            return ImageIO.read(in);
+        }
+    }
+
+    private static void assertSize(String path, int width, int height) throws IOException {
+        BufferedImage image = read(path);
+        assertEquals(width, image.getWidth(), path);
+        assertEquals(height, image.getHeight(), path);
     }
 
     private static JsonObject json(String path) throws IOException {

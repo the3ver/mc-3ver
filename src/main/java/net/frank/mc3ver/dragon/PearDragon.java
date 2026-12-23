@@ -2,12 +2,14 @@ package net.frank.mc3ver.dragon;
 
 import net.frank.mc3ver.tree.PearTreeItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -35,6 +37,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -54,6 +57,11 @@ public class PearDragon extends PathfinderMob {
 
     private static final EntityDataAccessor<Integer> PEARS_EATEN =
             SynchedEntityData.defineId(PearDragon.class, EntityDataSerializers.INT);
+    // Farb-ID nach DyeColor, NO_DYE = ungefärbt
+    private static final EntityDataAccessor<Integer> DYE =
+            SynchedEntityData.defineId(PearDragon.class, EntityDataSerializers.INT);
+    private static final int NO_DYE = -1;
+    private static final String DYE_TAG = "DyeColor";
     private static final String PEARS_EATEN_TAG = "PearsEaten";
     private static final float WING_STEP = 0.2f;
 
@@ -96,18 +104,32 @@ public class PearDragon extends PathfinderMob {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(PEARS_EATEN, 0);
+        builder.define(DYE, NO_DYE);
     }
 
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putInt(PEARS_EATEN_TAG, pearsEaten());
+        output.storeNullable(DYE_TAG, DyeColor.CODEC, getDye());
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         setPearsEaten(input.getIntOr(PEARS_EATEN_TAG, 0));
+        setDye(input.read(DYE_TAG, DyeColor.CODEC).orElse(null));
+    }
+
+    /** Farbe von Nackenkamm und Blatträndern, null = ungefärbt. */
+    @Nullable
+    public DyeColor getDye() {
+        int id = entityData.get(DYE);
+        return id == NO_DYE ? null : DyeColor.byId(id);
+    }
+
+    private void setDye(@Nullable DyeColor dye) {
+        entityData.set(DYE, dye == null ? NO_DYE : dye.getId());
     }
 
     private int pearsEaten() {
@@ -165,7 +187,11 @@ public class PearDragon extends PathfinderMob {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!stack.is(PearTreeItems.PEAR) || !wantsPear()) {
-            return saddleOrRide(player, hand, stack);
+            DyeColor dye = stack.get(DataComponents.DYE);
+            // Nur der großgefütterte, also zahme Drache lässt sich färben
+            return dye != null && isGrown() && dye != getDye()
+                    ? dye(player, hand, stack, dye)
+                    : saddleOrRide(player, hand, stack);
         }
         if (level() instanceof ServerLevel level) {
             usePlayerItem(player, hand, stack);
@@ -176,6 +202,15 @@ public class PearDragon extends PathfinderMob {
             calmDown();
             playSound(ModPearDragon.EAT_SOUND);
             level.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.0, getZ(), 5, 0.4, 0.3, 0.4, 0.0);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    private InteractionResult dye(Player player, InteractionHand hand, ItemStack stack, DyeColor color) {
+        if (!level().isClientSide()) {
+            usePlayerItem(player, hand, stack);
+            setDye(color);
+            playSound(SoundEvents.DYE_USE);
         }
         return InteractionResult.SUCCESS;
     }

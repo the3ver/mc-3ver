@@ -21,6 +21,7 @@ final class PearDragonRenderer extends MobRenderer<PearDragon, PearDragonRenderS
         super(context, new PearDragonModel(context.bakeLayer(PearDragonClient.YOUNG_LAYER)), 0.4f);
         this.youngModel = model;
         this.grownModel = new PearDragonModel(context.bakeLayer(PearDragonClient.GROWN_LAYER));
+        addLayer(new PearDragonDyeLayer(this));
     }
 
     @Override
@@ -40,6 +41,7 @@ final class PearDragonRenderer extends MobRenderer<PearDragon, PearDragonRenderS
         super.extractRenderState(dragon, state, partialTicks);
         state.wingSpread = dragon.wingSpread(partialTicks);
         state.grown = dragon.isGrown();
+        state.dye = dragon.getDye();
         state.saddled = dragon.isSaddled();
     }
 
