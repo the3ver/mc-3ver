@@ -11,6 +11,8 @@ import net.frank.mc3ver.gametest.OldPearTrees.OldTree;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -61,6 +63,7 @@ public class PearDragonGroveClientGameTest implements FabricClientGameTest {
                 Vec3 now = position(game, home);
                 flown += now.distanceTo(last);
                 last = now;
+                game.getServer().runOnServer(server -> checkPerch(server, home));
                 double height = now.y - home.pos().getY();
                 double away =
                         Math.hypot(now.x - home.pos().getX(), now.z - home.pos().getZ());
@@ -112,6 +115,16 @@ public class PearDragonGroveClientGameTest implements FabricClientGameTest {
         game.getConnection().waitForChunksRender();
         context.waitTicks(20);
         context.takeScreenshot(name);
+    }
+
+    // Sitzt er, dann auf Laub oder Holz, nicht im Wasser oder auf dem Boden
+    private static void checkPerch(MinecraftServer server, OldTree tree) {
+        PearDragon dragon = dragons(server, tree.pos()).getFirst();
+        BlockState below = dragon.getBlockStateOn();
+        check(!dragon.isInWater(), "Drache sitzt im Wasser");
+        check(
+                !dragon.onGround() || below.is(BlockTags.LEAVES) || below.is(BlockTags.LOGS),
+                "Drache sitzt auf " + below);
     }
 
     private static Vec3 position(TestSingleplayerContext game, OldTree tree) {

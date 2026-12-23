@@ -43,8 +43,22 @@ public class PearDragonClientGameTest implements FabricClientGameTest {
             });
 
             // 2. Aussehen: sitzend von der Seite, dann im Flug
-            pose(context, game, "NoAI:1b,NoGravity:0b", "2.5 " + Y + " 0.5", 25, "pear_dragon_sitting");
-            pose(context, game, "NoAI:1b,NoGravity:1b", "3.5 " + (Y + 0.7) + " 0.5", 8, "pear_dragon_flying");
+            pose(
+                    context,
+                    game,
+                    "NoAI:1b,NoGravity:0b,OnGround:1b",
+                    "2.5 " + Y + " 0.5",
+                    25,
+                    0.0f,
+                    "pear_dragon_sitting");
+            pose(
+                    context,
+                    game,
+                    "NoAI:1b,NoGravity:1b,OnGround:0b",
+                    "3.5 " + (Y + 0.7) + " 0.5",
+                    8,
+                    1.0f,
+                    "pear_dragon_flying");
 
             // 3. Eine Birne lockt ihn aus 9 Blöcken heran
             game.getServer().runCommand("tp " + DRAGON + " 9.5 " + Y + " 0.5");
@@ -93,11 +107,19 @@ public class PearDragonClientGameTest implements FabricClientGameTest {
             String nbt,
             String at,
             int pitch,
+            float wingSpread,
             String name) {
-        game.getServer().runCommand("data merge entity " + DRAGON + " {" + nbt + "}");
         game.getServer().runCommand("tp " + DRAGON + " " + at + " 130 0");
+        // Nach dem Teleport: /tp setzt OnGround immer auf true
+        game.getServer().runCommand("data merge entity " + DRAGON + " {" + nbt + "}");
         game.getServer().runCommand("tp @p 0.5 " + Y + " 0.5 -90 " + pitch);
         context.waitTicks(20);
+        float shown = context.computeOnClient(client -> client.level
+                .getEntitiesOfClass(
+                        PearDragon.class, client.player.getBoundingBox().inflate(10))
+                .getFirst()
+                .wingSpread(1.0f));
+        check(shown == wingSpread, name + ": Flügel " + shown + " statt " + wingSpread);
         context.takeScreenshot(name);
     }
 

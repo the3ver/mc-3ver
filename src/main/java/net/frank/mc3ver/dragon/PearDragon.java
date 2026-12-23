@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -210,8 +211,11 @@ public class PearDragon extends PathfinderMob {
         private BlockPos perchInColumn(BlockPos column) {
             for (int dy = PearDragonLogic.PERCH_ABOVE; dy >= -PearDragonLogic.PERCH_BELOW; dy--) {
                 BlockPos pos = column.above(dy);
-                if (mob.level().isEmptyBlock(pos) && !mob.level().isEmptyBlock(pos.below())) {
-                    return mob.level().isEmptyBlock(pos.above()) ? pos : null;
+                BlockState below = mob.level().getBlockState(pos.below());
+                if (!below.isAir()) {
+                    boolean crown = below.is(BlockTags.LEAVES) || below.is(BlockTags.LOGS);
+                    boolean free = mob.level().isEmptyBlock(pos) && mob.level().isEmptyBlock(pos.above());
+                    return crown && free ? pos : null;
                 }
             }
             return null;
