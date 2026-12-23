@@ -158,6 +158,11 @@ public class OldPearTreeLogic {
 
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
 
+    /** Eigener Seed je Herz (Rasterpunkt aus {@link GroveShapeLogic}); legt Bauplan und Inschrift fest. */
+    public static long layoutSeed(long worldSeed, int gridX, int gridZ) {
+        return worldSeed ^ (gridX * 341_873_128_712L) ^ (gridZ * 132_897_987_541L);
+    }
+
     public static Layout layout(long seed) {
         SplittableRandom random = new SplittableRandom(seed);
         Map<Pos, Part> parts = new LinkedHashMap<>();
