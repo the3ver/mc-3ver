@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -23,6 +24,7 @@ public class PearDragonGroveClientGameTest implements FabricClientGameTest {
     private static final int SEARCH_STEP = 2000;
     private static final int MAX_RING = 5;
     private static final int WATCH_ROUNDS = 40;
+    private static final int MAX_LOAD_TICKS = 2400;
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -118,7 +120,20 @@ public class PearDragonGroveClientGameTest implements FabricClientGameTest {
         // Blick in den Himmel: das Rendern der Krone bremst den Test sonst auf ein Mehrfaches
         game.getServer().runCommand("tp @p " + pos.getX() + " " + (pos.getY() + 30) + " " + pos.getZ() + " 0 -90");
         game.getConnection().waitForChunksRender();
+        // waitForChunksRender kennt nur Chunks, die der Client schon hat; auf langsamen Rechnern fehlt der Baum noch
+        int waited = 0;
+        while (!game.getServer().computeOnServer(server -> entitiesLoaded(server, pos))) {
+            check(waited < MAX_LOAD_TICKS, "Chunks am Baum laden nicht: " + tree);
+            context.waitTicks(10);
+            waited += 10;
+        }
+        System.out.println("[dragon] Chunks am Baum nach " + waited + " Ticks geladen");
         context.waitTicks(40);
+    }
+
+    private static boolean entitiesLoaded(MinecraftServer server, BlockPos tree) {
+        return ChunkPos.rangeClosed(ChunkPos.containing(tree), 1)
+                .allMatch(chunk -> server.overworld().areEntitiesLoaded(chunk.pack()));
     }
 
     private static void shoot(ClientGameTestContext context, TestSingleplayerContext game, String from, String name) {
