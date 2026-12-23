@@ -28,8 +28,8 @@ public class ModPearDragon {
                     .noLootTable()
                     .sized(0.8f, 0.8f)
                     .eyeHeight(0.7f)
-                    // Auf dem Sattel des Modells, etwas hinter der Mitte; wächst mit der Größe
-                    .passengerAttachments(new Vec3(0.0, 0.7, -0.15))
+                    // Auf dem Sattel des ausgewachsenen Modells; wächst mit der Größe
+                    .passengerAttachments(new Vec3(0.0, 0.82, -0.03))
                     .clientTrackingRange(10)
                     .build(PEAR_DRAGON_KEY));
 

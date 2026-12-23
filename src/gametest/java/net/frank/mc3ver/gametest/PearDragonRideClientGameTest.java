@@ -60,6 +60,10 @@ public class PearDragonRideClientGameTest implements FabricClientGameTest {
             game.getServer().runCommand("tp @p -1.5 " + Y + " 0.5 -90 5");
             context.waitTicks(10);
             context.takeScreenshot("pear_dragon_grown");
+            game.getServer().runCommand("data merge entity " + DRAGON + " {OnGround:0b}");
+            game.getServer().runCommand("tp @p -3.5 " + Y + " 0.5 -90 -5");
+            context.waitTicks(10);
+            context.takeScreenshot("pear_dragon_grown_wings");
             game.getServer().runCommand("tp @p 0.5 " + Y + " 0.5 -90 5");
 
             // 4. Aufsteigen und losfliegen: erst schräg nach oben, dann geradeaus

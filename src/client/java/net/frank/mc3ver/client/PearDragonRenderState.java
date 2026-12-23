@@ -6,5 +6,6 @@ final class PearDragonRenderState extends LivingEntityRenderState {
     /** 0 = Flügel angelegt, 1 = ausgebreitet. */
     float wingSpread;
 
+    boolean grown;
     boolean saddled;
 }

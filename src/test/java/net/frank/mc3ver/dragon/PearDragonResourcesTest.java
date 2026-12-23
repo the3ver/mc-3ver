@@ -19,8 +19,9 @@ class PearDragonResourcesTest {
 
     @Test
     void texturesHaveTheSizeTheModelExpects() throws IOException {
-        assertSize("textures/entity/pear_dragon.png", 64);
-        assertSize("textures/item/pear_dragon_spawn_egg.png", 16);
+        assertSize("textures/entity/pear_dragon.png", 64, 64);
+        assertSize("textures/entity/pear_dragon_grown.png", 128, 64);
+        assertSize("textures/item/pear_dragon_spawn_egg.png", 16, 16);
     }
 
     @Test
@@ -52,11 +53,11 @@ class PearDragonResourcesTest {
         }
     }
 
-    private static void assertSize(String path, int size) throws IOException {
+    private static void assertSize(String path, int width, int height) throws IOException {
         try (InputStream in = open(path)) {
             BufferedImage image = ImageIO.read(in);
-            assertEquals(size, image.getWidth(), path);
-            assertEquals(size, image.getHeight(), path);
+            assertEquals(width, image.getWidth(), path);
+            assertEquals(height, image.getHeight(), path);
         }
     }
 
