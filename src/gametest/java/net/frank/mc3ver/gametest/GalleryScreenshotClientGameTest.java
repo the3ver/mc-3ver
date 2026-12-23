@@ -1,26 +1,19 @@
 package net.frank.mc3ver.gametest;
 
-import com.mojang.datafixers.util.Pair;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
-import net.frank.mc3ver.Mc3verMod;
 import net.frank.mc3ver.bonfire.ModBonfire;
-import net.frank.mc3ver.grove.GroveShapeLogic;
 import net.frank.mc3ver.tent.ExplorerTentLogic;
 import net.frank.mc3ver.tent.ModTentItems;
 import net.frank.mc3ver.transport.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,7 +25,6 @@ import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -104,22 +96,10 @@ public class GalleryScreenshotClientGameTest implements FabricClientGameTest {
     // Sucht mehrere Herzen und nimmt das mit dem flachsten freien Blick auf den Baum
     private static Scene chooseScene(MinecraftServer server) {
         ServerLevel level = server.overworld();
-        long seed = level.getSeed();
-        Holder<Structure> heart = server.registryAccess()
-                .lookupOrThrow(Registries.STRUCTURE)
-                .getOrThrow(ResourceKey.create(Registries.STRUCTURE, Mc3verMod.id("pear_grove_heart")));
-        List<BlockPos> trees = new ArrayList<>();
+        Set<BlockPos> trees = new LinkedHashSet<>();
         for (int sx = -SEARCH_SPAN; sx <= SEARCH_SPAN; sx += SEARCH_SPAN) {
             for (int sz = -SEARCH_SPAN; sz <= SEARCH_SPAN; sz += SEARCH_SPAN) {
-                Pair<BlockPos, Holder<Structure>> found = level.getChunkSource()
-                        .getGenerator()
-                        .findNearestMapStructure(level, HolderSet.direct(heart), new BlockPos(sx, 0, sz), 64, false);
-                if (found == null) continue;
-                BlockPos chunk = found.getFirst();
-                GroveShapeLogic.Heart h = GroveShapeLogic.heart(
-                        seed, GroveShapeLogic.gridOf(chunk.getX() + 8), GroveShapeLogic.gridOf(chunk.getZ() + 8));
-                BlockPos tree = new BlockPos(h.treeX(), generatorGround(level, h.treeX(), h.treeZ()), h.treeZ());
-                if (!trees.contains(tree)) trees.add(tree);
+                OldPearTrees.nearest(level, sx, sz).ifPresent(tree -> trees.add(tree.pos()));
             }
         }
         if (trees.isEmpty()) throw new AssertionError("Kein alter Birnbaum gefunden");
@@ -135,7 +115,7 @@ public class GalleryScreenshotClientGameTest implements FabricClientGameTest {
                     for (int side = -6; side <= 6; side += 3) {
                         int x = (int) Math.floor(tree.getX() + dirX * r - dirZ * side);
                         int z = (int) Math.floor(tree.getZ() + dirZ * r + dirX * side);
-                        worst = Math.max(worst, Math.abs(generatorGround(level, x, z) - tree.getY()));
+                        worst = Math.max(worst, Math.abs(OldPearTrees.generatorGround(level, x, z) - tree.getY()));
                     }
                 }
                 if (best == null || worst < best.score()) best = new Scene(tree, dirX, dirZ, worst);
@@ -143,17 +123,6 @@ public class GalleryScreenshotClientGameTest implements FabricClientGameTest {
             System.out.println("[gallery] candidate " + tree);
         }
         return best;
-    }
-
-    private static int generatorGround(ServerLevel level, int x, int z) {
-        return level.getChunkSource()
-                .getGenerator()
-                .getBaseHeight(
-                        x,
-                        z,
-                        Heightmap.Types.WORLD_SURFACE_WG,
-                        level,
-                        level.getChunkSource().randomState());
     }
 
     private static int groundAt(ServerLevel level, int x, int z) {

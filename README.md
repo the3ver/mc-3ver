@@ -130,6 +130,10 @@
 * **🌳 Biom Birnenhain (Pear Grove):**
   * Seltenes Overworld-Biom in warmem Gold-Grün mit türkisfarbenem Wasser. Außen stehen einzelne Birnbäume, dann Gruppen, innen dichter Wald mit Farnen. Die Birnbäume sind unterschiedlich groß, manche tragen Äste. Dazu Laubbüsche, Wiesenblumen, Fallobst unter den Bäumen, goldene Pollen in der Luft und selten Reste alter Gartenmauern.
   * **Herzstück:** In großen Hainen steht am tiefsten Punkt ein alter Birnbaum mit ausladender Krone, Wurzeln und Bienennestern. Seine Lichtung umgibt ein Ring großer, verzweigter Birnen. Um den Stamm wachsen weiß-rosa Birnblüten. Daneben ein kleiner See mit Seerosen und eine Quelle am Fels. Zwischen den Wurzeln steht eine Truhe mit Birnen, Setzlingen, Honigwaben und Knochenmehl, selten auch mit goldener Birne, Freundschaftsstein, Windstab oder Blitzstab.
+  * **Birnbaumdrache:** Etwa jeder vierte alte Birnbaum hat einen Bewohner: ein kleiner, friedlicher Drache mit Blattflügeln fliegt in der Krone von Ast zu Ast. Mit einer Birne in der Hand lockst du ihn herunter, Füttern heilt ihn. Schlägst du ihn, beißt er zurück, bis er eine Birne bekommt.
+    * **Wachsen und Reiten:** Jede Birne lässt ihn wachsen, nach 12 ist er ausgewachsen: goldgelb wie eine reife Birne, 2,5-mal so groß, mit langem Hals, kleinerem Kopf und weiten Schwingen. Dann trägt er einen Sattel und dich: vorwärts fliegt in Blickrichtung, Springen steigt, Schleichen steigt ab. Wo du absteigst, bleibt er in der Nähe. Die Schere nimmt den Sattel wieder ab.
+    * **Besitzer:** Der ausgewachsene Drache gehört dem Spieler, der ihm die letzte Birne gab. Nur dieser kann ihn satteln, reiten, färben und scheren. Füttern und heilen dürfen ihn alle.
+    * **Färben:** Rechtsklick mit Farbstoff färbt beim ausgewachsenen Drachen Nackenkamm sowie Flügel- und Schwanzblattrand. Der Rest bleibt goldgelb.
   * **Fallobst:** Rechtsklick oder Abbauen gibt eine Birne, mit Behutsamkeit den Block zum Selbst-Hinlegen.
   * **Birnblüte:** passt in den Blumentopf und gibt rosa Farbstoff.
   * **Finden:** `/locate biome mc3ver:pear_grove` und `/locate structure mc3ver:pear_grove_heart`.

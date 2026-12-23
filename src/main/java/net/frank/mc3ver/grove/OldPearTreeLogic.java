@@ -146,6 +146,16 @@ public class OldPearTreeLogic {
         return Math.max(highest, lakeLevel);
     }
 
+    /** Erste Luftschicht über dem höchsten Block auf der Stammsäule (x = 0, z = 0). */
+    public static int crownTop(Layout layout) {
+        return layout.parts().keySet().stream()
+                        .filter(pos -> pos.x() == 0 && pos.z() == 0)
+                        .mapToInt(Pos::y)
+                        .max()
+                        .orElseThrow()
+                + 1;
+    }
+
     private static Set<Column> columnsOf(Layout layout, Set<Role> roles) {
         Set<Column> columns = new LinkedHashSet<>();
         layout.parts().forEach((pos, part) -> {
@@ -157,6 +167,11 @@ public class OldPearTreeLogic {
     }
 
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+
+    /** Eigener Seed je Herz (Rasterpunkt aus {@link GroveShapeLogic}); legt Bauplan und Inschrift fest. */
+    public static long layoutSeed(long worldSeed, int gridX, int gridZ) {
+        return worldSeed ^ (gridX * 341_873_128_712L) ^ (gridZ * 132_897_987_541L);
+    }
 
     public static Layout layout(long seed) {
         SplittableRandom random = new SplittableRandom(seed);

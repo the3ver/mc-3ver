@@ -123,5 +123,12 @@
   "mc3ver.merchant.level.female.2": "Lehrling",
   "mc3ver.merchant.level.female.3": "Gesellin",
   "mc3ver.merchant.level.female.4": "Expertin",
-  "mc3ver.merchant.level.female.5": "Meisterin"
+  "mc3ver.merchant.level.female.5": "Meisterin",
+  "entity.mc3ver.pear_dragon": "Birnbaumdrache",
+  "message.mc3ver.pear_dragon_owned": "Dieser Birnbaumdrache gehört jemand anderem.",
+  "item.mc3ver.pear_dragon_spawn_egg": "Birnbaumdrachen-Spawn-Ei",
+  "subtitles.mc3ver.entity.pear_dragon.ambient": "Birnbaumdrache grollt",
+  "subtitles.mc3ver.entity.pear_dragon.hurt": "Birnbaumdrache nimmt Schaden",
+  "subtitles.mc3ver.entity.pear_dragon.death": "Birnbaumdrache stirbt",
+  "subtitles.mc3ver.entity.pear_dragon.eat": "Birnbaumdrache frisst"
 }

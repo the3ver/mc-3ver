@@ -13,6 +13,7 @@ public class Mc3verClient implements ClientModInitializer {
         PearBoatClient.register();
         PearLeavesClient.register();
         PearPollenClient.register();
+        PearDragonClient.register();
         BonfireClient.register();
         TransportClient.register();
         TentClient.register();

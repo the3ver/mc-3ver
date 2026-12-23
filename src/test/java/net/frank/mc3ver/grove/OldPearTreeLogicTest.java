@@ -317,4 +317,16 @@ class OldPearTreeLogicTest {
         assertEquals(layout(42).parts(), layout(42).parts());
         assertNotEquals(layout(42).parts(), layout(43).parts());
     }
+
+    @Test
+    void crownTopIsFreeAirRightAboveTheTree() {
+        for (long seed = 0; seed < 200; seed++) {
+            OldPearTreeLogic.Layout layout = OldPearTreeLogic.layout(seed);
+            int top = OldPearTreeLogic.crownTop(layout);
+            assertTrue(top >= layout.trunkHeight(), "Seed " + seed);
+            assertNotNull(layout.roleAt(new OldPearTreeLogic.Pos(0, top - 1, 0)), "Seed " + seed);
+            assertNull(layout.roleAt(new OldPearTreeLogic.Pos(0, top, 0)), "Seed " + seed);
+            assertNull(layout.roleAt(new OldPearTreeLogic.Pos(0, top + 1, 0)), "Seed " + seed);
+        }
+    }
 }

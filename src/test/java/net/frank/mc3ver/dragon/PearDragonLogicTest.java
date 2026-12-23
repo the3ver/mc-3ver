@@ -1,0 +1,56 @@
+package net.frank.mc3ver.dragon;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import net.frank.mc3ver.grove.OldPearTreeLogic;
+import org.junit.jupiter.api.Test;
+
+class PearDragonLogicTest {
+
+    @Test
+    void aboutEveryFourthOldTreeHasADragon() {
+        int trees = 0;
+        int dragons = 0;
+        for (int gx = -50; gx < 50; gx++) {
+            for (int gz = -50; gz < 50; gz++) {
+                trees++;
+                if (PearDragonLogic.livesIn(OldPearTreeLogic.layoutSeed(4711L, gx, gz))) {
+                    dragons++;
+                }
+            }
+        }
+        assertEquals(0.25, dragons / (double) trees, 0.02);
+    }
+
+    @Test
+    void sameTreeAlwaysGivesTheSameAnswer() {
+        for (long seed = 0; seed < 100; seed++) {
+            assertEquals(PearDragonLogic.livesIn(seed), PearDragonLogic.livesIn(seed));
+        }
+    }
+
+    @Test
+    void growsWithEveryPearUntilFullyGrown() {
+        assertEquals(1.0, PearDragonLogic.scale(0));
+        for (int pears = 1; pears <= PearDragonLogic.PEARS_TO_GROW; pears++) {
+            assertTrue(PearDragonLogic.scale(pears) > PearDragonLogic.scale(pears - 1), "Birne " + pears);
+        }
+        assertEquals(PearDragonLogic.GROWN_SCALE, PearDragonLogic.scale(PearDragonLogic.PEARS_TO_GROW));
+        assertEquals(PearDragonLogic.GROWN_SCALE, PearDragonLogic.scale(PearDragonLogic.PEARS_TO_GROW + 5));
+    }
+
+    @Test
+    void isGrownExactlyAfterTheLastPear() {
+        assertFalse(PearDragonLogic.isGrown(PearDragonLogic.PEARS_TO_GROW - 1));
+        assertTrue(PearDragonLogic.isGrown(PearDragonLogic.PEARS_TO_GROW));
+    }
+
+    // Aus der Krone muss der Drache Angreifer am Stammfuß noch als in seinem Revier erkennen
+    @Test
+    void territoryReachesFromTheCrownToTheClearing() {
+        int highest = OldPearTreeLogic.MAX_TRUNK_HEIGHT + 3;
+        assertTrue(Math.hypot(highest, 20) < PearDragonLogic.TERRITORY_RADIUS);
+    }
+}

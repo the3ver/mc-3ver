@@ -42,7 +42,7 @@ public class PearGroveHeartStructure extends Structure {
                         context.heightAccessor(),
                         context.randomState());
         BlockPos origin = new BlockPos(heart.treeX(), y, heart.treeZ());
-        long layoutSeed = context.seed() ^ (gx * 341_873_128_712L) ^ (gz * 132_897_987_541L);
+        long layoutSeed = OldPearTreeLogic.layoutSeed(context.seed(), gx, gz);
         // See und Quelle richten sich nach dem Gelände, nicht nach dem Stammfuß; einmal hier aus dem Generator,
         // damit jeder Chunk dieselben Höhen nutzt und keiner fremde Chunks liest
         OldPearTreeLogic.Layout layout = OldPearTreeLogic.layout(layoutSeed);
