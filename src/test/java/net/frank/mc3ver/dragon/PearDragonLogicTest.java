@@ -47,6 +47,12 @@ class PearDragonLogicTest {
         assertTrue(PearDragonLogic.isGrown(PearDragonLogic.PEARS_TO_GROW));
     }
 
+    @Test
+    void growingTakesAFullStackOfPears() {
+        assertFalse(PearDragonLogic.isGrown(63));
+        assertTrue(PearDragonLogic.isGrown(64));
+    }
+
     // Aus der Krone muss der Drache Angreifer am Stammfuß noch als in seinem Revier erkennen
     @Test
     void territoryReachesFromTheCrownToTheClearing() {

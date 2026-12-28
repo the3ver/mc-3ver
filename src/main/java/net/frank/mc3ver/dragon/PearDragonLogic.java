@@ -15,8 +15,8 @@ public final class PearDragonLogic {
     public static final int PERCH_BELOW = 8;
     public static final float PEAR_HEALING = 4.0f;
 
-    // So viele Birnen macht ein Spieler aus dem kleinen Drachen ein Reittier
-    public static final int PEARS_TO_GROW = 12;
+    // Ein voller Stapel Birnen macht aus dem kleinen Drachen ein Reittier
+    public static final int PEARS_TO_GROW = 64;
     public static final double GROWN_SCALE = 2.5;
     // Nach dem Absteigen bleibt er in diesem Umkreis
     public static final int PARKING_RADIUS = 12;
