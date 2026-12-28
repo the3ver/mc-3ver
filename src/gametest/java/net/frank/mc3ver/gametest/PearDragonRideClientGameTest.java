@@ -49,7 +49,7 @@ public class PearDragonRideClientGameTest implements FabricClientGameTest {
             check(read(game, server -> dragon(server).getDye() == null), "Kleiner Drache ließ sich färben");
 
             // 2. Jede Birne lässt ihn wachsen
-            hold(context, game, "mc3ver:pear 16");
+            hold(context, game, "mc3ver:pear " + PearDragonLogic.PEARS_TO_GROW);
             for (int pear = 1; pear <= PearDragonLogic.PEARS_TO_GROW; pear++) {
                 use(context);
                 double expected = PearDragonLogic.scale(pear);

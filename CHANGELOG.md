@@ -4,6 +4,11 @@ Alle wichtigen Änderungen am Projekt **WorldExplorerMod (mc-3ver)** werden in d
 
 Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/) und das Projekt hält sich an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.13.20] - 2026-12-28
+
+### 🔧 Geändert
+* **Birnbaumdrache:** Er wächst langsamer und ist erst nach 64 Birnen ausgewachsen, vorher nach 12.
+
 ## [0.13.19] - 2026-12-23
 
 ### ✨ Neu hinzugefügt
