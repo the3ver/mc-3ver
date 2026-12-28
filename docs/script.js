@@ -31,7 +31,7 @@ const TRANSLATIONS = {
     "features.lightning.title": "⚡ Kettenblitzstab",
     "features.lightning.desc": "Hold-to-Charge für bis zu 24 Schaden, springt auf bis zu 4 weitere Ziele über, lädt Creeper mit elektrischem Schild auf und setzt brennbare Blöcke in Brand.",
     "features.baker.title": "🥖 Bewohnerinnen & Bäckerin",
-    "features.baker.desc": "Die Hälfte der Dorfbewohner ist weiblich, mit langem Haar, Zopf, Rock und blassgrünen Augen. Bewohnerinnen werden am Backofen zur Bäckerin und handeln Brot, Kekse, Kuchen, Birnen und Birnenkuchen. Viele Dörfer haben eine eigene Bäckerei mit Schornstein.",
+    "features.baker.desc": "Die Hälfte der Dorfbewohner ist weiblich, in drei Aussehen: Zopf, blonde Zöpfe oder Dutt mit Blume. Bewohnerinnen werden am Backofen zur Bäckerin und handeln Brot, Kekse, Kuchen, Birnen und Birnenkuchen. Viele Dörfer haben eine eigene Bäckerei mit Schornstein.",
     "recipes.baking_oven.name": "🧱 Backofen",
     "recipes.baking_oven.desc": "Arbeitsplatz der Bäckerin. Eine Bewohnerin ohne Beruf in der Nähe wird Bäckerin.",
     "recipes.baking_oven.result": "Backofen",
@@ -41,7 +41,7 @@ const TRANSLATIONS = {
     "recipes.pear_cake.result": "Birnenkuchen",
     "recipes.pear_cake.ingredients": "3x Birne, 2x Zucker, 1x Ei, 3x Weizen",
     "features.sonic.title": "🔊 Schallschwert",
-    "features.sonic.desc": "Schwert mit 8,5 Schaden. Rechtsklick halten lädt eine Schallwelle, die Mobs ringsum bis zu 3 Sekunden lähmt. Linksklick halten lädt einen Schallstrahl, der wenig Schaden macht, aber alles weit wegschleudert.",
+    "features.sonic.desc": "Schwert mit 8,5 Schaden. Rechtsklick halten lädt eine Schallwelle, die Mobs ringsum bis zu 3 Sekunden lähmt. Linksklick halten lädt einen Schallstrahl, der wenig Schaden macht, aber alles weit wegschleudert. Am Zaubertisch verzauberbar.",
     "recipes.sonic.name": "🔊 Schallschwert",
     "recipes.sonic.desc": "Rechtsklick halten: Schallwelle lähmt Mobs. Linksklick halten: Schallstrahl schleudert sie weg. 8,5 Schaden im Nahkampf.",
     "recipes.sonic.result": "Schallschwert",
@@ -52,6 +52,8 @@ const TRANSLATIONS = {
     "features.peartree.desc": "Vollwertiges Bauset im warmen Schweizer Birnbaum-Design, optisch eigene Setzlinge, saftige Birnen und die mächtige Goldene Birne (Entdeckerbirne).",
     "features.grove.title": "🌳 Biom Birnenhain",
     "features.grove.desc": "Seltener Hain aus Birnbäumen mit Fallobst und goldenen Pollen: außen einzelne Bäume, innen dichter Wald. Tief drinnen eine Lichtung mit altem Birnbaum, Birnblüten, Bienen, Truhe, See und Quelle.",
+    "features.dragon.title": "🐉 Birnbaumdrache",
+    "features.dragon.desc": "Etwa jeder vierte alte Birnbaum hat einen Bewohner: einen kleinen, friedlichen Drachen mit Blattflügeln. Nach 64 Birnen ist er ausgewachsen, gehört dir und trägt dich mit einem Sattel durch die Luft. Farbstoff färbt Nackenkamm und Blattränder.",
     "features.jump.title": "💨 Doppelsprung & Dreifachsprung",
     "features.jump.desc": "Erneutes Drücken der Sprungtaste in der Luft gewährt einen zweiten Sprung nach vorn. Mit Sprungkraft (z. B. durch die Entdeckerbirne) sogar einen Dreifachsprung!",
     "features.multiplayer.title": "🌐 Client & Server",
@@ -141,7 +143,7 @@ const TRANSLATIONS = {
     "install.step1.desc": "Lade den offiziellen Fabric Installer für Minecraft 26.3 herunter und installiere die passende <strong>Fabric API</strong> und <strong>TerraBlender</strong>.",
     "install.step1.btn": "Fabric Installer herunterladen &rarr;",
     "install.step2.title": "WorldExplorerMod herunterladen",
-    "install.step2.desc": "Lade die Datei <code class=\"code-badge\">mc-3ver-0.13.11.jar</code> von Modrinth, CurseForge oder GitHub herunter.",
+    "install.step2.desc": "Lade die Datei <code class=\"code-badge\">mc-3ver-0.13.20.jar</code> von Modrinth, CurseForge oder GitHub herunter.",
     "install.step2.btn": "Zu den Releases &rarr;",
     "install.step3.title": "In den Mods-Ordner verschieben",
     "install.step3.desc": "Platziere die <code class=\"code-badge\">.jar</code>-Datei im Minecraft <code class=\"code-badge\">mods</code>-Ordner deines Systems:",
@@ -160,7 +162,7 @@ const TRANSLATIONS = {
     "specs.row.modid": "Mod ID",
     "specs.row.license": "Lizenz",
     "specs.note.mc": "Java Edition",
-    "specs.note.loader": "Empfohlen: 0.19.3+",
+    "specs.note.loader": "Empfohlen: 0.20.1+",
     "specs.note.api": "Erforderliche Basis-Bibliothek",
     "specs.row.terrablender": "TerraBlender",
     "specs.note.terrablender": "Erforderlich für das Biom Birnenhain",
@@ -188,6 +190,8 @@ const TRANSLATIONS = {
     "faq.a2": "Ja! WorldExplorerMod steht unter der <strong>MIT Lizenz</strong> und kann frei in öffentlichen oder privaten Modpacks auf Modrinth, CurseForge und GitHub eingebunden werden.",
     "faq.q3": "Wie kompiliere ich die Mod aus dem Quellcode selbst?",
     "faq.a3": "Klone das Repository und führe im Terminal einfach <code>./gradlew build</code> (bzw. <code>.\\gradlew.bat build</code> auf Windows) aus. Das fertige JAR findest du anschließend im Verzeichnis <code>build/libs/</code>.",
+    "faq.q4": "Wie finde, zähme und reite ich den Birnbaumdrachen?",
+    "faq.a4": "<strong>Finden:</strong> Er lebt in der Krone alter Birnbäume, etwa in jeder vierten, und nur in neu erzeugten Chunks. <code>/locate structure mc3ver:pear_grove_heart</code> zeigt den nächsten alten Birnbaum (Cheats nötig). <strong>Zähmen:</strong> Locke ihn mit einer Birne in der Hand herunter und füttere ihn per Rechtsklick. Nach 64 Birnen, einem vollen Stapel, ist er ausgewachsen und gehört dem Spieler, der ihm die letzte Birne gab. <strong>Reiten:</strong> Lege ihm per Rechtsklick einen Sattel auf und steig mit einem weiteren Rechtsklick auf. Vorwärts fliegt in Blickrichtung, Springen steigt, Schleichen steigt ab. Die Schere nimmt den Sattel wieder ab. <strong>Vorsicht:</strong> Schlägst du ihn, beißt er zurück, bis er eine Birne bekommt.",
 
     "footer.tagline": "Open-Source Minecraft Java Mod",
     "footer.repo": "GitHub Repository",
@@ -224,7 +228,7 @@ const TRANSLATIONS = {
     "features.lightning.title": "⚡ Chain Lightning Wand",
     "features.lightning.desc": "Hold-to-charge for up to 24 damage, chains to up to 4 nearby living mobs, charges creepers with electric shields, and ignites flammable blocks.",
     "features.baker.title": "🥖 Village Women & Baker",
-    "features.baker.desc": "Half of all villagers are women, with long hair, a braid, a skirt and pale green eyes. At the baking oven a woman becomes a baker and trades bread, cookies, cake, pears and pear cake. Many villages have their own bakery with a chimney.",
+    "features.baker.desc": "Half of all villagers are women, in three looks: a braid, blonde pigtails or a bun with a flower. At the baking oven a woman becomes a baker and trades bread, cookies, cake, pears and pear cake. Many villages have their own bakery with a chimney.",
     "recipes.baking_oven.name": "🧱 Baking Oven",
     "recipes.baking_oven.desc": "The baker's job site. An unemployed village woman nearby becomes a baker.",
     "recipes.baking_oven.result": "Baking Oven",
@@ -234,7 +238,7 @@ const TRANSLATIONS = {
     "recipes.pear_cake.result": "Pear Cake",
     "recipes.pear_cake.ingredients": "3x Pear, 2x Sugar, 1x Egg, 3x Wheat",
     "features.sonic.title": "🔊 Sonic Sword",
-    "features.sonic.desc": "A sword with 8.5 damage. Hold right click to charge a sonic wave that stuns nearby mobs for up to 3 seconds. Hold left click to charge a sonic beam that deals little damage but throws everything far away.",
+    "features.sonic.desc": "A sword with 8.5 damage. Hold right click to charge a sonic wave that stuns nearby mobs for up to 3 seconds. Hold left click to charge a sonic beam that deals little damage but throws everything far away. Can be enchanted at the enchanting table.",
     "recipes.sonic.name": "🔊 Sonic Sword",
     "recipes.sonic.desc": "Hold right click: a sonic wave stuns mobs. Hold left click: a sonic beam throws them away. 8.5 melee damage.",
     "recipes.sonic.result": "Sonic Sword",
@@ -245,6 +249,8 @@ const TRANSLATIONS = {
     "features.peartree.desc": "Complete building set in warm Swiss pear wood design, distinct saplings, juicy pears, and the powerful Golden Pear (Explorer's Pear).",
     "features.grove.title": "🌳 Pear Grove Biome",
     "features.grove.desc": "Rare grove of pear trees with fallen pears and golden pollen: single trees outside, dense forest inside. Deep within, a clearing with an old pear tree, pear blossoms, bees, a chest, a pond and a spring.",
+    "features.dragon.title": "🐉 Pear Tree Dragon",
+    "features.dragon.desc": "About one in four old pear trees has a resident: a small, peaceful dragon with leaf wings. After 64 pears it is fully grown, belongs to you and, with a saddle, carries you through the air. Dye colors its neck crest and leaf edges.",
     "features.jump.title": "💨 Double Jump & Triple Jump",
     "features.jump.desc": "Pressing jump in mid-air grants a second forward leap. With Jump Boost (e.g. from the Golden Pear), you can even perform a Triple Jump!",
     "features.multiplayer.title": "🌐 Client & Server",
@@ -334,7 +340,7 @@ const TRANSLATIONS = {
     "install.step1.desc": "Download the official Fabric Installer for Minecraft 26.3 and install the matching <strong>Fabric API</strong> and <strong>TerraBlender</strong>.",
     "install.step1.btn": "Download Fabric Installer &rarr;",
     "install.step2.title": "Download WorldExplorerMod",
-    "install.step2.desc": "Download the <code class=\"code-badge\">mc-3ver-0.13.11.jar</code> file from Modrinth, CurseForge, or GitHub Releases.",
+    "install.step2.desc": "Download the <code class=\"code-badge\">mc-3ver-0.13.20.jar</code> file from Modrinth, CurseForge, or GitHub Releases.",
     "install.step2.btn": "Go to Releases &rarr;",
     "install.step3.title": "Move to Mods Folder",
     "install.step3.desc": "Place the <code class=\"code-badge\">.jar</code> file in your system's Minecraft <code class=\"code-badge\">mods</code> folder:",
@@ -353,7 +359,7 @@ const TRANSLATIONS = {
     "specs.row.modid": "Mod ID",
     "specs.row.license": "License",
     "specs.note.mc": "Java Edition",
-    "specs.note.loader": "Recommended: 0.19.3+",
+    "specs.note.loader": "Recommended: 0.20.1+",
     "specs.note.api": "Required base library",
     "specs.row.terrablender": "TerraBlender",
     "specs.note.terrablender": "Required for the Pear Grove biome",
@@ -381,6 +387,8 @@ const TRANSLATIONS = {
     "faq.a2": "Yes! WorldExplorerMod is licensed under the <strong>MIT License</strong> and can be freely included in public or private modpacks on Modrinth, CurseForge, and GitHub.",
     "faq.q3": "How do I compile the mod from source code?",
     "faq.a3": "Clone the repository and run <code>./gradlew build</code> (or <code>.\\gradlew.bat build</code> on Windows) in your terminal. You'll find the finished JAR in <code>build/libs/</code>.",
+    "faq.q4": "How do I find, tame and ride the Pear Tree Dragon?",
+    "faq.a4": "<strong>Find:</strong> It lives in the crown of old pear trees, about one in four, and only in newly generated chunks. <code>/locate structure mc3ver:pear_grove_heart</code> shows the nearest old pear tree (cheats required). <strong>Tame:</strong> Lure it down with a pear in your hand and feed it with right-click. After 64 pears, a full stack, it is fully grown and belongs to the player who fed it the last pear. <strong>Ride:</strong> Right-click with a saddle to put it on, then right-click again to mount. Forward flies where you look, jump climbs, sneak dismounts. Shears take the saddle off again. <strong>Careful:</strong> Hit it and it bites back until it gets a pear.",
 
     "footer.tagline": "Open-Source Minecraft Java Mod",
     "footer.repo": "GitHub Repository",
@@ -526,7 +534,7 @@ async function initReleaseVersion() {
       }
     }
   } catch (e) {
-    // Graceful fallback to v0.13.11
+    // Graceful fallback to v0.13.20
     console.debug('Konnte Release-Version nicht von GitHub laden:', e);
   }
 }

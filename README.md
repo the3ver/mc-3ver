@@ -20,7 +20,7 @@
 ## 📋 Übersicht & Voraussetzungen
 
 - **Minecraft Version:** `26.3` (Java Edition)
-- **Mod Loader:** `Fabric Loader` (>= 0.19.0)
+- **Mod Loader:** `Fabric Loader` (>= 0.20.0)
 - **Erforderliche Abhängigkeiten:** `Fabric API` (für 26.3) und `TerraBlender` (26.3.0.0.9 oder neuer, für das Biom Birnenhain)
 - **Java Runtime:** `Java 25 (LTS)`
 - **Mapping:** Unobfuscated (Native Identifiers)
@@ -36,18 +36,18 @@
 1. Öffne die Website [fabricmc.net/use/installer](https://fabricmc.net/use/installer/) und lade den **Universal (.jar)** oder **Windows (.exe)** Installer herunter.
 2. Starte den Installer:
    - Wähle **Minecraft Version:** `26.3`
-   - Wähle **Loader Version:** `0.19.3` oder höher
+   - Wähle **Loader Version:** `0.20.0` oder höher
    - Klicke auf **Installieren**.
 3. Es wird automatisch ein neues Profil namens `fabric-loader-26.3` im Minecraft Launcher angelegt.
 
 #### Schritt 2: Fabric API und TerraBlender herunterladen
 1. Besuche [Modrinth Fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.3) oder [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files).
-2. Lade die passende `.jar`-Datei für **Minecraft 26.3** herunter (z. B. `fabric-api-0.165.0+26.3.jar`).
+2. Lade die passende `.jar`-Datei für **Minecraft 26.3** herunter (z. B. `fabric-api-0.170.0+26.3.jar`).
 3. Lade **TerraBlender** für Fabric und Minecraft 26.3 von [Modrinth](https://modrinth.com/mod/terrablender/versions?g=26.3&l=fabric) herunter (z. B. `TerraBlender-fabric-26.3-26.3.0.0.9.jar`).
 
 #### Schritt 3: WorldExplorerMod herunterladen
 1. Gehe zu den [GitHub Releases von WorldExplorerMod](https://github.com/the3ver/mc-3ver/releases/latest).
-2. Lade die Datei `mc-3ver-0.13.11.jar` herunter.
+2. Lade die Datei `mc-3ver-0.13.20.jar` herunter.
 
 #### Schritt 4: Dateien in den Mods-Ordner legen
 1. Öffne das Minecraft-Verzeichnis auf deinem Computer:
@@ -55,7 +55,7 @@
    - **macOS:** Öffne den Finder, drücke `Cmd + Shift + G`, tippe `~/Library/Application Support/minecraft` ein.
    - **Linux:** Navigiere zu `~/.minecraft`.
 2. Öffne den Ordner `mods` (falls er noch nicht existiert, erstelle einfach einen neuen Ordner mit dem Namen `mods`).
-3. Kopiere die **`fabric-api-...jar`**, die **`TerraBlender-fabric-...jar`** und die **`mc-3ver-0.13.11.jar`** in diesen `mods`-Ordner.
+3. Kopiere die **`fabric-api-...jar`**, die **`TerraBlender-fabric-...jar`** und die **`mc-3ver-0.13.20.jar`** in diesen `mods`-Ordner.
 
 #### Schritt 5: Spiel starten
 1. Starte den offiziellen **Minecraft Launcher**.
@@ -71,7 +71,7 @@
    - Wähle Modloader: `Fabric` (aktuelle Version)
 2. **Mods hinzufügen:**
    - Installiere **Fabric API** und **TerraBlender** über den integrierten Mod-Download-Manager des Launchers.
-   - Ziehe die heruntergeladene `mc-3ver-0.13.11.jar` per Drag & Drop in den Mods-Bereich der Instanz.
+   - Ziehe die heruntergeladene `mc-3ver-0.13.20.jar` per Drag & Drop in den Mods-Bereich der Instanz.
 3. **Instanz starten.**
 
 ---
@@ -79,7 +79,7 @@
 ### Variante C: Dedizierter Server (Multiplayer)
 
 1. Richte einen Minecraft 26.3 Fabric-Server ein.
-2. Platziere `fabric-api-...jar`, `TerraBlender-fabric-...jar` und `mc-3ver-0.13.11.jar` im `mods/`-Ordner auf dem Server. Spieler brauchen TerraBlender auch im Client.
+2. Platziere `fabric-api-...jar`, `TerraBlender-fabric-...jar` und `mc-3ver-0.13.20.jar` im `mods/`-Ordner auf dem Server. Spieler brauchen TerraBlender auch im Client.
 3. Starte den Server mit `java -Xmx4G -jar fabric-server-launch.jar nogui`.
 
 ---
@@ -116,9 +116,10 @@
   * **Schallwelle:** Rechtsklick halten und loslassen lähmt Mobs im Umkreis von bis zu 6 Blöcken für bis zu 3 Sekunden (bis 4 Schaden).
   * **Schallstrahl:** Linksklick halten und loslassen schleudert alles auf einer Linie von bis zu 16 Blöcken weit weg (wenig Schaden). Ein kurzer Klick bleibt ein normaler Hieb.
   * Ladebalken unter dem Fadenkreuz; mit dem Schwert in der Hand baut man keine Blöcke ab.
+  * Am Zaubertisch verzauberbar wie andere Schwerter (Schärfe, Schwungkraft, Verbrennung, Haltbarkeit usw.).
   * **Crafting:** 1 Diamantschwert, 2 Amethyst-Scherben, 6 Obsidian (geformt).
 * **🥖 Bewohnerinnen & Bäckerin (Village Women & Baker):**
-  * Die Hälfte aller Dorfbewohner ist weiblich: eigenes Gesicht mit blassgrünen Augen, langes Haar, Zopf mit Haarband, Rock. Gilt auch für Babys und bestehende Welten; Zombifizierung und Heilung ändern nichts.
+  * Die Hälfte aller Dorfbewohner ist weiblich: eigenes Gesicht, schmale Taille, Rock, Hände in den Hüften. Drei Aussehen: Zopf, blonde Zöpfe oder Dutt mit Blume. Gilt auch für Babys und bestehende Welten; Zombifizierung und Heilung ändern nichts.
   * **Backofen:** Arbeitsplatz der Bäckerin. Nur Bewohnerinnen nehmen den Beruf an, männliche Dorfbewohner ignorieren den Ofen.
   * **Handel:** Weizen, Zucker, Eier, Kakaobohnen und Honigflaschen gegen Smaragde; Brot, Birnen, Kekse, Kürbiskuchen, Kuchen, Birnenkuchen und Goldene Birnen gegen Smaragde.
   * **Birnenkuchen:** Füllt 8 Hunger. Crafting: 3 Birnen, 2 Zucker, 1 Ei, 3 Weizen (geformt).
@@ -208,17 +209,19 @@ cd mc-3ver
 
 ## 🏷️ Neues Release veröffentlichen
 
-Dank des GitHub Actions Release-Workflows wird bei jedem Git-Tag automatisch ein Release mit kompilierter JAR auf GitHub veröffentlicht:
+Ein Git-Tag `vX.Y.Z` startet `release.yml`: Der Workflow baut die Mod, legt das GitHub-Release mit JAR an und lädt sie auf Modrinth und CurseForge hoch.
+
+1. Version in `gradle.properties` mit den Einträgen in `CHANGELOG.md` und `CHANGELOG_EN.md` abgleichen.
+2. Versionsangaben in `README.md`, `docs/index.html` und `docs/script.js` auf die neue Version setzen und per Pull Request nach `main` bringen.
+3. Den Stand auf `main` taggen:
 
 ```bash
-# 1. Neuen Tag erstellen
-git tag v0.4.0
-
-# 2. Tag zu GitHub pushen
-git push origin v0.4.0
+git switch main && git pull
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
-GitHub Actions baut die Mod automatisch und hängt die `mc-3ver-0.4.0.jar` als Download an das Release an.
+Scheitert nur der Upload zu Modrinth, holt ihn der Workflow `Publish to Modrinth` (manuell starten, Tag angeben) nach. `release.yml` dann nicht neu starten, sonst landet die Datei doppelt auf CurseForge.
 
 ---
 
