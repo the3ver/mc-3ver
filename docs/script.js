@@ -53,7 +53,7 @@ const TRANSLATIONS = {
     "features.grove.title": "🌳 Biom Birnenhain",
     "features.grove.desc": "Seltener Hain aus Birnbäumen mit Fallobst und goldenen Pollen: außen einzelne Bäume, innen dichter Wald. Tief drinnen eine Lichtung mit altem Birnbaum, Birnblüten, Bienen, Truhe, See und Quelle.",
     "features.dragon.title": "🐉 Birnbaumdrache",
-    "features.dragon.desc": "Etwa jeder vierte alte Birnbaum hat einen Bewohner: einen kleinen, friedlichen Drachen mit Blattflügeln. Nach 64 Birnen ist er ausgewachsen, gehört dir und trägt dich mit einem Sattel durch die Luft. Farbstoff färbt Nackenkamm und Blattränder.",
+    "features.dragon.desc": "Etwa jeder vierte alte Birnbaum hat einen Bewohner: einen kleinen, friedlichen Drachen mit Blattflügeln. Nach 64 Birnen ist er ausgewachsen, gehört dir und trägt dich mit einem Sattel durch die Luft. Greift dich ein Monster an, geht er von selbst darauf los. Farbstoff färbt Nackenkamm und Blattränder.",
     "features.jump.title": "💨 Doppelsprung & Dreifachsprung",
     "features.jump.desc": "Erneutes Drücken der Sprungtaste in der Luft gewährt einen zweiten Sprung nach vorn. Mit Sprungkraft (z. B. durch die Entdeckerbirne) sogar einen Dreifachsprung!",
     "features.multiplayer.title": "🌐 Client & Server",
@@ -143,7 +143,7 @@ const TRANSLATIONS = {
     "install.step1.desc": "Lade den offiziellen Fabric Installer für Minecraft 26.3 herunter und installiere die passende <strong>Fabric API</strong> und <strong>TerraBlender</strong>.",
     "install.step1.btn": "Fabric Installer herunterladen &rarr;",
     "install.step2.title": "WorldExplorerMod herunterladen",
-    "install.step2.desc": "Lade die Datei <code class=\"code-badge\">mc-3ver-0.13.20.jar</code> von Modrinth, CurseForge oder GitHub herunter.",
+    "install.step2.desc": "Lade die Datei <code class=\"code-badge\">mc-3ver-0.13.21.jar</code> von Modrinth, CurseForge oder GitHub herunter.",
     "install.step2.btn": "Zu den Releases &rarr;",
     "install.step3.title": "In den Mods-Ordner verschieben",
     "install.step3.desc": "Platziere die <code class=\"code-badge\">.jar</code>-Datei im Minecraft <code class=\"code-badge\">mods</code>-Ordner deines Systems:",
@@ -191,7 +191,7 @@ const TRANSLATIONS = {
     "faq.q3": "Wie kompiliere ich die Mod aus dem Quellcode selbst?",
     "faq.a3": "Klone das Repository und führe im Terminal einfach <code>./gradlew build</code> (bzw. <code>.\\gradlew.bat build</code> auf Windows) aus. Das fertige JAR findest du anschließend im Verzeichnis <code>build/libs/</code>.",
     "faq.q4": "Wie finde, zähme und reite ich den Birnbaumdrachen?",
-    "faq.a4": "<strong>Finden:</strong> Er lebt in der Krone alter Birnbäume, etwa in jeder vierten, und nur in neu erzeugten Chunks. <code>/locate structure mc3ver:pear_grove_heart</code> zeigt den nächsten alten Birnbaum (Cheats nötig). <strong>Zähmen:</strong> Locke ihn mit einer Birne in der Hand herunter und füttere ihn per Rechtsklick. Nach 64 Birnen, einem vollen Stapel, ist er ausgewachsen und gehört dem Spieler, der ihm die letzte Birne gab. <strong>Reiten:</strong> Lege ihm per Rechtsklick einen Sattel auf und steig mit einem weiteren Rechtsklick auf. Vorwärts fliegt in Blickrichtung, Springen steigt, Schleichen steigt ab. Die Schere nimmt den Sattel wieder ab. <strong>Vorsicht:</strong> Schlägst du ihn, beißt er zurück, bis er eine Birne bekommt.",
+    "faq.a4": "<strong>Finden:</strong> Er lebt in der Krone alter Birnbäume, etwa in jeder vierten, und nur in neu erzeugten Chunks. <code>/locate structure mc3ver:pear_grove_heart</code> zeigt den nächsten alten Birnbaum (Cheats nötig). <strong>Zähmen:</strong> Locke ihn mit einer Birne in der Hand herunter und füttere ihn per Rechtsklick. Nach 64 Birnen, einem vollen Stapel, ist er ausgewachsen und gehört dem Spieler, der ihm die letzte Birne gab. <strong>Reiten:</strong> Lege ihm per Rechtsklick einen Sattel auf und steig mit einem weiteren Rechtsklick auf. Vorwärts fliegt in Blickrichtung, Springen steigt, Schleichen steigt ab. Die Schere nimmt den Sattel wieder ab. <strong>Beschützen:</strong> Trifft dich ein Monster, greift dein ausgewachsener Drache es an. Nach dem Absteigen gilt das im Umkreis von 12 Blöcken um den Landeplatz. <strong>Vorsicht:</strong> Schlägst du einen Drachen, der dir nicht gehört, beißt er zurück, bis er eine Birne bekommt.",
 
     "footer.tagline": "Open-Source Minecraft Java Mod",
     "footer.repo": "GitHub Repository",
@@ -250,7 +250,7 @@ const TRANSLATIONS = {
     "features.grove.title": "🌳 Pear Grove Biome",
     "features.grove.desc": "Rare grove of pear trees with fallen pears and golden pollen: single trees outside, dense forest inside. Deep within, a clearing with an old pear tree, pear blossoms, bees, a chest, a pond and a spring.",
     "features.dragon.title": "🐉 Pear Tree Dragon",
-    "features.dragon.desc": "About one in four old pear trees has a resident: a small, peaceful dragon with leaf wings. After 64 pears it is fully grown, belongs to you and, with a saddle, carries you through the air. Dye colors its neck crest and leaf edges.",
+    "features.dragon.desc": "About one in four old pear trees has a resident: a small, peaceful dragon with leaf wings. After 64 pears it is fully grown, belongs to you and, with a saddle, carries you through the air. If a monster attacks you, it strikes back on its own. Dye colors its neck crest and leaf edges.",
     "features.jump.title": "💨 Double Jump & Triple Jump",
     "features.jump.desc": "Pressing jump in mid-air grants a second forward leap. With Jump Boost (e.g. from the Golden Pear), you can even perform a Triple Jump!",
     "features.multiplayer.title": "🌐 Client & Server",
@@ -340,7 +340,7 @@ const TRANSLATIONS = {
     "install.step1.desc": "Download the official Fabric Installer for Minecraft 26.3 and install the matching <strong>Fabric API</strong> and <strong>TerraBlender</strong>.",
     "install.step1.btn": "Download Fabric Installer &rarr;",
     "install.step2.title": "Download WorldExplorerMod",
-    "install.step2.desc": "Download the <code class=\"code-badge\">mc-3ver-0.13.20.jar</code> file from Modrinth, CurseForge, or GitHub Releases.",
+    "install.step2.desc": "Download the <code class=\"code-badge\">mc-3ver-0.13.21.jar</code> file from Modrinth, CurseForge, or GitHub Releases.",
     "install.step2.btn": "Go to Releases &rarr;",
     "install.step3.title": "Move to Mods Folder",
     "install.step3.desc": "Place the <code class=\"code-badge\">.jar</code> file in your system's Minecraft <code class=\"code-badge\">mods</code> folder:",
@@ -388,7 +388,7 @@ const TRANSLATIONS = {
     "faq.q3": "How do I compile the mod from source code?",
     "faq.a3": "Clone the repository and run <code>./gradlew build</code> (or <code>.\\gradlew.bat build</code> on Windows) in your terminal. You'll find the finished JAR in <code>build/libs/</code>.",
     "faq.q4": "How do I find, tame and ride the Pear Tree Dragon?",
-    "faq.a4": "<strong>Find:</strong> It lives in the crown of old pear trees, about one in four, and only in newly generated chunks. <code>/locate structure mc3ver:pear_grove_heart</code> shows the nearest old pear tree (cheats required). <strong>Tame:</strong> Lure it down with a pear in your hand and feed it with right-click. After 64 pears, a full stack, it is fully grown and belongs to the player who fed it the last pear. <strong>Ride:</strong> Right-click with a saddle to put it on, then right-click again to mount. Forward flies where you look, jump climbs, sneak dismounts. Shears take the saddle off again. <strong>Careful:</strong> Hit it and it bites back until it gets a pear.",
+    "faq.a4": "<strong>Find:</strong> It lives in the crown of old pear trees, about one in four, and only in newly generated chunks. <code>/locate structure mc3ver:pear_grove_heart</code> shows the nearest old pear tree (cheats required). <strong>Tame:</strong> Lure it down with a pear in your hand and feed it with right-click. After 64 pears, a full stack, it is fully grown and belongs to the player who fed it the last pear. <strong>Ride:</strong> Right-click with a saddle to put it on, then right-click again to mount. Forward flies where you look, jump climbs, sneak dismounts. Shears take the saddle off again. <strong>Protect:</strong> If a monster hits you, your grown dragon attacks it. After you dismount, this works within 12 blocks of the landing spot. <strong>Careful:</strong> Hit a dragon that is not yours and it bites back until it gets a pear.",
 
     "footer.tagline": "Open-Source Minecraft Java Mod",
     "footer.repo": "GitHub Repository",
@@ -534,7 +534,7 @@ async function initReleaseVersion() {
       }
     }
   } catch (e) {
-    // Graceful fallback to v0.13.20
+    // Graceful fallback to v0.13.21
     console.debug('Konnte Release-Version nicht von GitHub laden:', e);
   }
 }
