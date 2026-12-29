@@ -41,4 +41,13 @@ public final class PearDragonLogic {
     public static boolean livesIn(long layoutSeed) {
         return new SplittableRandom(layoutSeed ^ SALT).nextInt(TREES_PER_DRAGON) == 0;
     }
+
+    /**
+     * Entscheidet, ob der Drache einen Treffer am Besitzer vergelten soll: nur mit Besitzer, nur gegen Monster und
+     * nicht erneut wegen desselben Treffers.
+     */
+    public static boolean shouldGuardOwner(
+            boolean hasOwner, boolean attackerIsMonster, int hurtTimestamp, int lastHandledTimestamp) {
+        return hasOwner && attackerIsMonster && hurtTimestamp != lastHandledTimestamp;
+    }
 }

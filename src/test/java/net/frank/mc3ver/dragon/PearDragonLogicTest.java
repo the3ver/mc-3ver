@@ -59,4 +59,13 @@ class PearDragonLogicTest {
         int highest = OldPearTreeLogic.MAX_TRUNK_HEIGHT + 3;
         assertTrue(Math.hypot(highest, 20) < PearDragonLogic.TERRITORY_RADIUS);
     }
+
+    @Test
+    void guardsOwnerAgainstNewMonsterHitOnly() {
+        assertTrue(PearDragonLogic.shouldGuardOwner(true, true, 120, 0));
+        assertFalse(PearDragonLogic.shouldGuardOwner(false, true, 120, 0));
+        assertFalse(PearDragonLogic.shouldGuardOwner(true, false, 120, 0));
+        assertFalse(PearDragonLogic.shouldGuardOwner(true, true, 120, 120));
+        assertTrue(PearDragonLogic.shouldGuardOwner(true, true, 145, 120));
+    }
 }

@@ -56,7 +56,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * Birnbaumdrache: kleiner, friedlicher Drache, der in der Krone eines alten Birnbaums von Sitzplatz zu Sitzplatz
  * fliegt. Birnen locken ihn herunter und besänftigen ihn; wer ihn schlägt, wird gebissen. Mit genug Birnen wächst er
- * zum Reittier heran. Er gehört dann dem Spieler, der ihm die letzte Birne gab; nur der sattelt, fliegt und färbt ihn.
+ * zum Reittier heran. Er gehört dann dem Spieler, der ihm die letzte Birne gab; nur der sattelt, fliegt und färbt ihn,
+ * und der Drache verteidigt ihn gegen angreifende Monster.
  */
 public class PearDragon extends PathfinderMob implements OwnableEntity {
 
@@ -179,7 +180,8 @@ public class PearDragon extends PathfinderMob implements OwnableEntity {
         goalSelector.addGoal(3, new PerchGoal(this));
         goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 12.0f));
         goalSelector.addGoal(5, new RandomLookAroundGoal(this));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        targetSelector.addGoal(1, new GuardOwnerGoal(this));
+        targetSelector.addGoal(2, new HurtByTargetGoal(this));
     }
 
     @Override
@@ -344,12 +346,17 @@ public class PearDragon extends PathfinderMob implements OwnableEntity {
         }
     }
 
-    // Ein laufendes HurtByTargetGoal merkt sich den Angreifer und würde setTarget(null) rückgängig machen
+    // Laufende Ziel-Goals merken sich den Angreifer und würden setTarget(null) rückgängig machen
     private void calmDown() {
         setLastHurtByMob(null);
-        targetSelector.getAvailableGoals().stream()
-                .filter(WrappedGoal::isRunning)
-                .forEach(WrappedGoal::stop);
+        for (WrappedGoal wrapped : targetSelector.getAvailableGoals()) {
+            if (wrapped.isRunning()) {
+                wrapped.stop();
+            }
+            if (wrapped.getGoal() instanceof GuardOwnerGoal guard) {
+                guard.calmDown();
+            }
+        }
         setTarget(null);
     }
 
