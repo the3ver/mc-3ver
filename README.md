@@ -134,6 +134,7 @@
   * **Birnbaumdrache:** Etwa jeder vierte alte Birnbaum hat einen Bewohner: ein kleiner, friedlicher Drache mit Blattflügeln fliegt in der Krone von Ast zu Ast. Mit einer Birne in der Hand lockst du ihn herunter, Füttern heilt ihn. Schlägst du ihn, beißt er zurück, bis er eine Birne bekommt.
     * **Wachsen und Reiten:** Jede Birne lässt ihn wachsen, nach 64 (einem vollen Stapel) ist er ausgewachsen: goldgelb wie eine reife Birne, 2,5-mal so groß, mit langem Hals, kleinerem Kopf und weiten Schwingen. Dann trägt er einen Sattel und dich: vorwärts fliegt in Blickrichtung, Springen steigt, Schleichen steigt ab. Wo du absteigst, bleibt er in der Nähe. Die Schere nimmt den Sattel wieder ab.
     * **Besitzer:** Der ausgewachsene Drache gehört dem Spieler, der ihm die letzte Birne gab. Nur dieser kann ihn satteln, reiten, färben und scheren. Füttern und heilen dürfen ihn alle.
+    * **Beschützer:** Greift ein Monster seinen Besitzer an (im Nahkampf oder mit Geschossen), greift der Drache den Angreifer von selbst an. Andere Spieler und Tiere lässt er in Ruhe; eine Birne besänftigt ihn wieder.
     * **Färben:** Rechtsklick mit Farbstoff färbt beim ausgewachsenen Drachen Nackenkamm sowie Flügel- und Schwanzblattrand. Der Rest bleibt goldgelb.
   * **Fallobst:** Rechtsklick oder Abbauen gibt eine Birne, mit Behutsamkeit den Block zum Selbst-Hinlegen.
   * **Birnblüte:** passt in den Blumentopf und gibt rosa Farbstoff.
