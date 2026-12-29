@@ -4,6 +4,7 @@ import java.util.Optional;
 import net.frank.mc3ver.tree.PearTreeItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -26,6 +27,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -72,6 +74,7 @@ public class PearDragon extends PathfinderMob implements OwnableEntity {
     private static final String OWNER_TAG = "Owner";
     private static final String DYE_TAG = "DyeColor";
     private static final String PEARS_EATEN_TAG = "PearsEaten";
+    private static final String HEALTH_TAG = "Health";
     private static final float WING_STEP = 0.2f;
 
     // Nur Anzeige: 0 = Flügel angelegt, 1 = ausgebreitet
@@ -87,10 +90,10 @@ public class PearDragon extends PathfinderMob implements OwnableEntity {
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 16.0)
+                .add(Attributes.MAX_HEALTH, PearDragonLogic.BABY_MAX_HEALTH)
                 .add(Attributes.FLYING_SPEED, 0.5)
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
-                .add(Attributes.ATTACK_DAMAGE, 3.0)
+                .add(Attributes.ATTACK_DAMAGE, PearDragonLogic.BABY_ATTACK_DAMAGE)
                 // Reicht vom Wipfel bis zum Spieler auf der Lichtung
                 .add(Attributes.FOLLOW_RANGE, PearDragonLogic.TERRITORY_RADIUS)
                 .add(Attributes.TEMPT_RANGE, 24.0);
@@ -129,6 +132,8 @@ public class PearDragon extends PathfinderMob implements OwnableEntity {
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         setPearsEaten(input.getIntOr(PEARS_EATEN_TAG, 0));
+        // LivingEntity.readAdditionalSaveData kappt Health auf den vorher geladenen MAX_HEALTH-Wert
+        setHealth(input.getFloatOr(HEALTH_TAG, getMaxHealth()));
         setDye(input.read(DYE_TAG, DyeColor.CODEC).orElse(null));
         entityData.set(OWNER, Optional.ofNullable(EntityReference.read(input, OWNER_TAG)));
     }
@@ -140,9 +145,33 @@ public class PearDragon extends PathfinderMob implements OwnableEntity {
         return entityData.get(OWNER).orElse(null);
     }
 
+    private boolean isOwnedBy(@Nullable Entity entity) {
+        EntityReference<LivingEntity> owner = getOwnerReference();
+        return entity instanceof LivingEntity living && owner != null && owner.matches(living);
+    }
+
     private boolean belongsToSomeoneElse(Player player) {
         EntityReference<LivingEntity> owner = getOwnerReference();
         return owner != null && !owner.matches(player);
+    }
+
+    // Verschont den Drachen beim Rundumschlag (Sweep) und bei Ziel-Abfragen des Besitzers, analog TamableAnimal
+    @Override
+    protected boolean considersEntityAsAlly(Entity entity) {
+        return isOwnedBy(entity) || super.considersEntityAsAlly(entity);
+    }
+
+    @Override
+    public boolean canAttack(LivingEntity target) {
+        return !isOwnedBy(target) && super.canAttack(target);
+    }
+
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (isOwnedBy(target)) {
+            return;
+        }
+        super.setTarget(target);
     }
 
     /** Farbe von Nackenkamm und Blatträndern, null = ungefärbt. */
@@ -162,9 +191,15 @@ public class PearDragon extends PathfinderMob implements OwnableEntity {
 
     private void setPearsEaten(int pears) {
         entityData.set(PEARS_EATEN, pears);
-        AttributeInstance scale = getAttribute(Attributes.SCALE);
-        if (scale != null) {
-            scale.setBaseValue(PearDragonLogic.scale(pears));
+        setBaseAttribute(Attributes.SCALE, PearDragonLogic.scale(pears));
+        setBaseAttribute(Attributes.MAX_HEALTH, PearDragonLogic.maxHealth(pears));
+        setBaseAttribute(Attributes.ATTACK_DAMAGE, PearDragonLogic.attackDamage(pears));
+    }
+
+    private void setBaseAttribute(Holder<Attribute> attribute, double value) {
+        AttributeInstance instance = getAttribute(attribute);
+        if (instance != null) {
+            instance.setBaseValue(value);
         }
     }
 
@@ -223,10 +258,10 @@ public class PearDragon extends PathfinderMob implements OwnableEntity {
         }
         if (level() instanceof ServerLevel level) {
             usePlayerItem(player, hand, stack);
-            heal(PearDragonLogic.PEAR_HEALING);
             if (!isGrown()) {
                 setPearsEaten(pearsEaten() + 1);
             }
+            heal(PearDragonLogic.PEAR_HEALING);
             if (isGrown() && getOwnerReference() == null) {
                 entityData.set(OWNER, Optional.of(EntityReference.of(player)));
             }

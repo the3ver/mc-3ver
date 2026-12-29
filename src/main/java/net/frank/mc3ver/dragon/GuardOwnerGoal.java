@@ -46,19 +46,20 @@ final class GuardOwnerGoal extends TargetGoal {
     @Override
     public void start() {
         mob.setTarget(attacker);
-        LivingEntity owner = dragon.getOwner();
-        if (owner != null) {
-            lastHandledTimestamp = owner.getLastHurtByMobTimestamp();
-        }
+        markOwnerHitHandled();
         super.start();
     }
 
     /** Merkt sich den aktuellen Treffer am Besitzer als erledigt, damit calmDown() nicht sofort neu auslöst. */
     void calmDown() {
+        markOwnerHitHandled();
+        attacker = null;
+    }
+
+    private void markOwnerHitHandled() {
         LivingEntity owner = dragon.getOwner();
         if (owner != null) {
             lastHandledTimestamp = owner.getLastHurtByMobTimestamp();
         }
-        attacker = null;
     }
 }

@@ -8,6 +8,10 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/) 
 
 ### ✨ Neu hinzugefügt
 * **Birnbaumdrache:** Ein ausgewachsener Drache mit Besitzer greift von selbst das Monster an, das seinen Besitzer getroffen hat (Nahkampf oder Geschoss). Andere Spieler und Tiere greift er nicht an; eine Birne besänftigt ihn.
+* **Birnbaumdrache (Besitzer-Schutz):** Seinen Besitzer beißt der Drache nie zurück (auch ein laufender Kampf gegen ein Monster geht weiter), und der Schwert-Rundumschlag (Sweep) des Besitzers verschont ihn.
+
+### 🔧 Geändert
+* **Birnbaumdrache (Stärke):** Mehr Leben und Schaden, linear wachsend mit den Birnen — klein (0 Birnen) 24 Leben / 5 Schaden (bisher 16 / 3), ausgewachsen (64 Birnen) 60 Leben / 10 Schaden. Bestehende Drachen erhalten beim Laden automatisch die neuen Basiswerte.
 
 ## [0.13.20] - 2026-12-28
 

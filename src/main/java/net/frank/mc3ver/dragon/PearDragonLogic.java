@@ -18,6 +18,10 @@ public final class PearDragonLogic {
     // Ein voller Stapel Birnen macht aus dem kleinen Drachen ein Reittier
     public static final int PEARS_TO_GROW = 64;
     public static final double GROWN_SCALE = 2.5;
+    public static final double BABY_MAX_HEALTH = 24.0;
+    public static final double GROWN_MAX_HEALTH = 60.0;
+    public static final double BABY_ATTACK_DAMAGE = 5.0;
+    public static final double GROWN_ATTACK_DAMAGE = 10.0;
     // Nach dem Absteigen bleibt er in diesem Umkreis
     public static final int PARKING_RADIUS = 12;
     // Je Tick; mit dem Luftwiderstand von 9 % ergibt das im Dauerflug 0,5 Blöcke je Tick, also 10 je Sekunde
@@ -31,10 +35,24 @@ public final class PearDragonLogic {
         return pearsEaten >= PEARS_TO_GROW;
     }
 
+    private static double interpolate(int pearsEaten, double start, double end) {
+        int counted = Math.clamp(pearsEaten, 0, PEARS_TO_GROW);
+        return start + (end - start) * counted / PEARS_TO_GROW;
+    }
+
     /** Größe gegenüber dem Drachen aus der Krone; wächst mit jeder Birne gleichmäßig bis GROWN_SCALE. */
     public static double scale(int pearsEaten) {
-        int counted = Math.clamp(pearsEaten, 0, PEARS_TO_GROW);
-        return 1.0 + (GROWN_SCALE - 1.0) * counted / PEARS_TO_GROW;
+        return interpolate(pearsEaten, 1.0, GROWN_SCALE);
+    }
+
+    /** Maximale Lebenspunkte; wachsen mit jeder Birne gleichmäßig bis GROWN_MAX_HEALTH. */
+    public static double maxHealth(int pearsEaten) {
+        return interpolate(pearsEaten, BABY_MAX_HEALTH, GROWN_MAX_HEALTH);
+    }
+
+    /** Angriffsschaden; wächst mit jeder Birne gleichmäßig bis GROWN_ATTACK_DAMAGE. */
+    public static double attackDamage(int pearsEaten) {
+        return interpolate(pearsEaten, BABY_ATTACK_DAMAGE, GROWN_ATTACK_DAMAGE);
     }
 
     /** Fest je Baum, damit derselbe Weltseed immer dieselben Drachenbäume hat. */
